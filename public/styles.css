@@ -255,8 +255,8 @@ body {
 }
 
 .pill-icon {
-  width: 42px;
-  height: 36px;
+  width: 56px;
+  height: 48px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -273,14 +273,14 @@ body {
 .pill-count {
   margin-left: auto;
   font-family: 'Silkscreen', monospace;
-  font-size: 1.75rem;
+  font-size: 2rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 4px;
+  letter-spacing: 6px;
   color: #ffffff;
   text-shadow: 
-    0 0 8px rgba(255, 255, 255, 0.4),
-    0 0 2px rgba(255, 255, 255, 0.8);
+    0 0 10px rgba(255, 255, 255, 0.5),
+    0 0 3px rgba(255, 255, 255, 0.9);
 }
 
 .back-button {

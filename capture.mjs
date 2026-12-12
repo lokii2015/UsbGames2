@@ -12,7 +12,14 @@ try {
   await page.click('#confirm-yes');
   
   await page.waitForSelector('#counter-screen.active', { timeout: 30000 });
-  await page.waitForTimeout(3000);
+  
+  // Wait for count to be > 0
+  await page.waitForFunction(() => {
+    const el = document.getElementById('subscriber-count');
+    return el && parseInt(el.textContent.replace(/,/g, '') || '0') > 0;
+  }, { timeout: 30000 });
+  
+  await page.waitForTimeout(1500);
   
   await page.screenshot({ path: '/opt/cursor/artifacts/live-counter.png' });
   console.log('Screenshot saved');
