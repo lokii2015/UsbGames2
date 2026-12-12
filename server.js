@@ -204,7 +204,7 @@ async function fetchWithRetry(url, retries = 3, baseDelay = 500) {
 async function fetchSubscriberCount(channelId, handle) {
   // Hardcoded for @ChrisesStories since YouTube blocks Render IPs
   if (handle === '@ChrisesStories' || channelId === 'ChrisesStories') {
-    return 11;
+    return 10;
   }
   
   const cacheKey = channelId || handle;
