@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Subscriber Counter</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect fill='%23FF0000' rx='4' width='24' height='24'/><polygon fill='white' points='10,8 16,12 10,16'/></svg>">
+</head>
+<body>
+  <div class="container">
+    <!-- Search Screen -->
+    <div id="search-screen" class="screen active">
+      <div class="logo">
+        <svg class="youtube-icon" viewBox="0 0 24 24" width="48" height="48">
+          <rect fill="#FF0000" rx="4" width="24" height="24"/>
+          <polygon fill="white" points="10,7 17,12 10,17"/>
+        </svg>
+        <h1>Subscriber Counter</h1>
+      </div>
+      <p class="subtitle">Enter a YouTube handle or channel URL</p>
+      <form id="search-form">
+        <input 
+          type="text" 
+          id="search-input" 
+          placeholder="@ChrisesStories or paste channel URL"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="submit" id="search-btn">
+          <span class="btn-text">Search</span>
+          <span class="btn-loading">Searching...</span>
+        </button>
+      </form>
+      <p id="search-error" class="error-message"></p>
+    </div>
+
+    <!-- Confirm Screen -->
+    <div id="confirm-screen" class="screen">
+      <p class="confirm-question">Is this your channel?</p>
+      <div class="channel-card">
+        <img id="channel-avatar" src="" alt="" class="channel-avatar" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23333%22/><text x=%2250%22 y=%2265%22 font-size=%2240%22 fill=%22%23888%22 text-anchor=%22middle%22>?</text></svg>'">
+        <div class="channel-info">
+          <h2 id="channel-name"></h2>
+          <p id="channel-handle" class="channel-handle"></p>
+        </div>
+      </div>
+      <div class="confirm-buttons">
+        <button id="confirm-yes" class="btn-confirm btn-yes">Yes</button>
+        <button id="confirm-no" class="btn-confirm btn-no">No</button>
+      </div>
+    </div>
+
+    <!-- Counter Screen -->
+    <div id="counter-screen" class="screen">
+      <div class="counter-header">
+        <img id="counter-avatar" src="" alt="" class="counter-channel-avatar" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23333%22/><text x=%2250%22 y=%2265%22 font-size=%2240%22 fill=%22%23888%22 text-anchor=%22middle%22>?</text></svg>'">
+        <span id="counter-channel-name" class="counter-channel-name"></span>
+      </div>
+      
+      <div class="subscriber-pill">
+        <div class="pill-icon">
+          <svg viewBox="0 0 24 24" width="100%" height="100%">
+            <rect fill="#FF0000" rx="4" width="24" height="24"/>
+            <polygon fill="white" points="10,7 17,12 10,17"/>
+          </svg>
+        </div>
+        <div class="pill-count" id="subscriber-count">0</div>
+      </div>
+      
+      <p class="subscribers-label">subscribers</p>
+      
+      <button id="back-btn" class="back-button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Search another channel
+      </button>
+    </div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>

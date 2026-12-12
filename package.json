@@ -1,0 +1,27 @@
+{
+  "name": "youtube-subscriber-counter",
+  "version": "1.0.0",
+  "description": "Live YouTube subscriber counter with animated display",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "echo 'No build step required'"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "keywords": [
+    "youtube",
+    "subscriber",
+    "counter",
+    "live"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "playwright": "^1.66.0"
+  }
+}

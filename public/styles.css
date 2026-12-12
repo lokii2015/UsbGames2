@@ -1,0 +1,353 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-primary: #0f0f0f;
+  --bg-secondary: #1a1a1a;
+  --bg-pill: #282828;
+  --text-primary: #ffffff;
+  --text-secondary: #aaaaaa;
+  --youtube-red: #FF0000;
+  --accent-hover: #cc0000;
+  --border-color: #333333;
+  --error-color: #ff4444;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  padding: 20px;
+}
+
+.screen {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Search Screen */
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.logo h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.youtube-icon {
+  flex-shrink: 0;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+  font-size: 0.95rem;
+}
+
+#search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#search-input {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 1rem;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  color: var(--text-primary);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#search-input:focus {
+  border-color: var(--youtube-red);
+  box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.1);
+}
+
+#search-input::placeholder {
+  color: var(--text-secondary);
+}
+
+#search-btn {
+  padding: 16px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--youtube-red);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+#search-btn:hover {
+  background: var(--accent-hover);
+}
+
+#search-btn:active {
+  transform: scale(0.98);
+}
+
+#search-btn.loading {
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+#search-btn .btn-loading {
+  display: none;
+}
+
+#search-btn.loading .btn-text {
+  display: none;
+}
+
+#search-btn.loading .btn-loading {
+  display: inline;
+}
+
+.error-message {
+  color: var(--error-color);
+  text-align: center;
+  font-size: 0.9rem;
+  min-height: 1.5em;
+  margin-top: 8px;
+}
+
+/* Confirm Screen */
+.confirm-question {
+  text-align: center;
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.channel-card {
+  background: var(--bg-secondary);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-color);
+}
+
+.channel-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.channel-info h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.channel-handle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.confirm-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-confirm {
+  flex: 1;
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-confirm:active {
+  transform: scale(0.98);
+}
+
+.btn-yes {
+  background: var(--youtube-red);
+  color: white;
+}
+
+.btn-yes:hover {
+  background: var(--accent-hover);
+}
+
+.btn-no {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-no:hover {
+  background: var(--border-color);
+}
+
+/* Counter Screen */
+#counter-screen {
+  text-align: center;
+}
+
+.counter-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.counter-channel-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.counter-channel-name {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.subscriber-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(145deg, #2d2d2d 0%, #1f1f1f 100%);
+  padding: 24px 40px;
+  border-radius: 60px;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 16px;
+}
+
+.pill-icon {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.pill-icon svg rect {
+  rx: 8;
+}
+
+.pill-count {
+  font-size: 3.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+  min-width: 120px;
+  text-align: left;
+}
+
+.subscribers-label {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 48px;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.back-button:hover {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border-color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .container {
+    padding: 16px;
+  }
+  
+  .logo h1 {
+    font-size: 1.5rem;
+  }
+  
+  .subscriber-pill {
+    padding: 20px 28px;
+    gap: 16px;
+  }
+  
+  .pill-icon {
+    width: 44px;
+    height: 44px;
+  }
+  
+  .pill-count {
+    font-size: 2.5rem;
+    min-width: 90px;
+  }
+  
+  .channel-card {
+    padding: 16px;
+  }
+  
+  .channel-avatar {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* Number animation */
+@keyframes countPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.count-updating {
+  animation: countPulse 0.3s ease;
+}
