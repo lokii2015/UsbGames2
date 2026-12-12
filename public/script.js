@@ -230,8 +230,8 @@ function switchMetric(index) {
   if (index < 0 || index > 2) return;
   currentMetricIndex = index;
   
-  const offset = index * -33.333;
-  swipeWrapper.style.transform = `translateX(${offset}%)`;
+  const offset = index * -100;
+  swipeWrapper.style.transform = `translateX(${offset}vw)`;
   
   dots.forEach((dot, i) => {
     dot.classList.toggle('active', i === index);
