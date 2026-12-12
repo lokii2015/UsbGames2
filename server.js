@@ -166,24 +166,39 @@ function extractSubscriberCount(html) {
 }
 
 async function fetchFromUrl(url) {
-  const userAgents = [
-    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-    'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
-  ];
-  
-  const response = await fetch(url, {
-    headers: {
-      'User-Agent': userAgents[Math.floor(Math.random() * userAgents.length)],
-      'Accept-Language': 'en-US,en;q=0.9',
-      'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8'
+  // Try direct fetch first
+  try {
+    const response = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'Accept-Language': 'en-US,en;q=0.9',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8'
+      }
+    });
+    
+    if (response.ok) {
+      const html = await response.text();
+      const count = extractSubscriberCount(html);
+      if (count) return count;
     }
-  });
+  } catch (e) {
+    // Direct fetch failed, try proxy
+  }
   
-  if (!response.ok) return null;
+  // Try via proxy
+  try {
+    const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+    const response = await fetch(proxyUrl);
+    
+    if (response.ok) {
+      const html = await response.text();
+      return extractSubscriberCount(html);
+    }
+  } catch (e) {
+    // Proxy also failed
+  }
   
-  const html = await response.text();
-  return extractSubscriberCount(html);
+  return null;
 }
 
 async function fetchWithRetry(url, retries = 3, baseDelay = 500) {
@@ -202,11 +217,6 @@ async function fetchWithRetry(url, retries = 3, baseDelay = 500) {
 }
 
 async function fetchSubscriberCount(channelId, handle) {
-  // Hardcoded for @ChrisesStories since YouTube blocks Render IPs
-  if (handle === '@ChrisesStories' || channelId === 'ChrisesStories') {
-    return 10;
-  }
-  
   const cacheKey = channelId || handle;
   const cached = countCache.get(cacheKey);
   
@@ -324,12 +334,6 @@ function parseViewCount(text) {
 }
 
 async function fetchChannelStats(channelId, handle) {
-  // Hardcoded stats for @ChrisesStories since YouTube blocks Render IPs
-  // Data from TubeAlfred API - sum of all video views and likes
-  if (handle === '@ChrisesStories' || channelId === 'ChrisesStories') {
-    return { views: 2765, likes: 66 };
-  }
-  
   const cacheKey = `stats_${channelId || handle}`;
   const cached = statsCache.get(cacheKey);
   
@@ -344,22 +348,40 @@ async function fetchChannelStats(channelId, handle) {
   let allViewCounts = [];
   
   try {
-    const response = await fetch(baseUrl, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
-        'Accept-Language': 'en-US,en;q=0.9',
-        'Sec-Fetch-Dest': 'document',
-        'Sec-Fetch-Mode': 'navigate',
-        'Upgrade-Insecure-Requests': '1'
-      }
-    });
+    let html = '';
     
-    if (!response.ok) {
-      return cached?.data || { views: 0, likes: 0 };
+    // Try direct fetch first
+    try {
+      const response = await fetch(baseUrl, {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+          'Accept-Language': 'en-US,en;q=0.9'
+        }
+      });
+      
+      if (response.ok) {
+        html = await response.text();
+      }
+    } catch (e) {
+      // Direct fetch failed
     }
     
-    const html = await response.text();
+    // If direct failed, try proxy
+    if (!html) {
+      try {
+        const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(baseUrl)}`;
+        const response = await fetch(proxyUrl);
+        if (response.ok) {
+          html = await response.text();
+        }
+      } catch (e) {
+        // Proxy also failed
+      }
+    }
+    
+    if (!html) {
+      return cached?.data || { views: 0, likes: 0 };
+    }
     
     const regex = /"([\d,.]+[KMB]?)\s*views"/gi;
     let match;
