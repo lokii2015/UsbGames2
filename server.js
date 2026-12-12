@@ -321,21 +321,19 @@ async function fetchChannelStats(channelId, handle) {
     const html = await response.text();
     
     let totalViews = 0;
-    const viewMatch = html.match(/"viewCount":"(\d+)"/g);
-    if (viewMatch) {
-      for (const m of viewMatch) {
-        const num = m.match(/"viewCount":"(\d+)"/);
-        if (num) totalViews += parseInt(num[1], 10);
-      }
+    
+    // The channel's total view count appears as "viewCountText":"1,164 views" 
+    // This is BEFORE joinedDateText in the about section
+    const viewCountMatch = html.match(/"viewCountText":"([\d,]+)\s*views?","joinedDateText"/i);
+    if (viewCountMatch) {
+      totalViews = parseInt(viewCountMatch[1].replace(/,/g, ''), 10);
     }
     
+    // Fallback: just find the first viewCountText with views
     if (!totalViews) {
-      const viewTextMatch = html.match(/(\d[\d,]*)\s*views/gi);
-      if (viewTextMatch) {
-        for (const m of viewTextMatch) {
-          const num = m.match(/(\d[\d,]*)/);
-          if (num) totalViews += parseInt(num[1].replace(/,/g, ''), 10);
-        }
+      const fallbackMatch = html.match(/"viewCountText":"([\d,]+)\s*views?"/i);
+      if (fallbackMatch) {
+        totalViews = parseInt(fallbackMatch[1].replace(/,/g, ''), 10);
       }
     }
     
