@@ -296,6 +296,21 @@ function extractViewCount(html) {
   return 0;
 }
 
+function parseViewCount(text) {
+  const clean = text.replace(/,/g, '').trim();
+  const match = clean.match(/([\d.]+)\s*([KMB])?/i);
+  if (!match) return 0;
+  
+  let num = parseFloat(match[1]);
+  const suffix = match[2]?.toUpperCase();
+  
+  if (suffix === 'K') num *= 1000;
+  else if (suffix === 'M') num *= 1000000;
+  else if (suffix === 'B') num *= 1000000000;
+  
+  return Math.round(num);
+}
+
 async function fetchChannelStats(channelId, handle) {
   const cacheKey = `stats_${channelId || handle}`;
   const cached = statsCache.get(cacheKey);
@@ -304,39 +319,42 @@ async function fetchChannelStats(channelId, handle) {
     return cached.data;
   }
   
-  const channelUrl = handle 
-    ? `https://www.youtube.com/${handle}/about`
-    : `https://www.youtube.com/channel/${channelId}/about`;
+  const baseUrl = handle 
+    ? `https://www.youtube.com/${handle}`
+    : `https://www.youtube.com/channel/${channelId}`;
+  
+  // Fetch from multiple pages to get all videos
+  const pages = ['', '/videos', '/shorts'];
+  let allViewCounts = [];
   
   try {
-    const response = await fetch(channelUrl, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Accept-Language': 'en-US,en;q=0.9'
-      }
-    });
-    
-    if (!response.ok) return cached?.data || { views: 0, likes: 0 };
-    
-    const html = await response.text();
-    
-    let totalViews = 0;
-    
-    // The channel's total view count appears as "viewCountText":"1,164 views" 
-    // This is BEFORE joinedDateText in the about section
-    const viewCountMatch = html.match(/"viewCountText":"([\d,]+)\s*views?","joinedDateText"/i);
-    if (viewCountMatch) {
-      totalViews = parseInt(viewCountMatch[1].replace(/,/g, ''), 10);
-    }
-    
-    // Fallback: just find the first viewCountText with views
-    if (!totalViews) {
-      const fallbackMatch = html.match(/"viewCountText":"([\d,]+)\s*views?"/i);
-      if (fallbackMatch) {
-        totalViews = parseInt(fallbackMatch[1].replace(/,/g, ''), 10);
+    for (const page of pages) {
+      const response = await fetch(baseUrl + page, {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+          'Accept-Language': 'en-US,en;q=0.9'
+        }
+      });
+      
+      if (!response.ok) continue;
+      
+      const html = await response.text();
+      
+      // Find all view counts in format "X views" or "X.XK views"
+      const viewMatches = html.matchAll(/"([\d,.]+[KMB]?)\s*views"/gi);
+      for (const match of viewMatches) {
+        const count = parseViewCount(match[1]);
+        if (count > 0) {
+          allViewCounts.push(count);
+        }
       }
     }
     
+    // Remove duplicates and sum
+    const uniqueViews = [...new Set(allViewCounts)];
+    const totalViews = uniqueViews.reduce((sum, v) => sum + v, 0);
+    
+    // Estimate likes as ~4% of views (rough average)
     const data = { views: totalViews, likes: Math.floor(totalViews * 0.04) };
     statsCache.set(cacheKey, { data, timestamp: Date.now() });
     return data;
