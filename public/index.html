@@ -2,266 +2,212 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YouTube Subscriber Counter</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ChrisStories Live Counter</title>
   <link rel="stylesheet" href="/styles.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect fill='%23FF0000' rx='4' width='24' height='24'/><polygon fill='white' points='10,8 16,12 10,16'/></svg>">
 </head>
 <body>
-  <div class="container">
-    <!-- Search Screen -->
-    <div id="search-screen" class="screen active">
-      <div class="logo">
-        <svg class="youtube-icon" viewBox="0 0 24 24" width="48" height="48">
-          <rect fill="#FF0000" rx="4" width="24" height="24"/>
-          <polygon fill="white" points="10,7 17,12 10,17"/>
-        </svg>
-        <h1>Subscriber Counter</h1>
+  <div class="led-screen" id="led-screen">
+    <div class="swipe-wrapper" id="swipe-wrapper">
+      <!-- Likes Panel -->
+      <div class="metric-slide" data-metric="likes">
+        <div class="led-content">
+          <svg viewBox="0 0 9 9" class="pixel-icon">
+            <!-- Thumbs up icon -->
+            <rect x="5" y="0" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="6" y="0" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="4" y="1" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="5" y="1" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="6" y="1" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="3" y="2" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="4" y="2" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="5" y="2" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="6" y="2" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="7" y="2" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="8" y="2" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="2" y="3" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="3" y="3" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="4" y="3" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="5" y="3" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="6" y="3" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="7" y="3" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="8" y="3" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="0" y="4" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="1" y="4" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="2" y="4" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="3" y="4" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="4" y="4" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="5" y="4" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="6" y="4" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="7" y="4" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="8" y="4" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="0" y="5" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="1" y="5" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="4" y="5" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="5" y="5" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="6" y="5" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="7" y="5" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="8" y="5" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="0" y="6" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="1" y="6" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="4" y="6" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="5" y="6" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="6" y="6" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="7" y="6" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="8" y="6" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="0" y="7" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="1" y="7" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="5" y="7" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="6" y="7" width="0.9" height="0.9" fill="#00cc00"/>
+            <rect x="7" y="7" width="0.9" height="0.9" fill="#00cc00"/>
+          </svg>
+          <div class="pixel-number" id="likes-display"></div>
+        </div>
       </div>
-      <p class="subtitle">Enter a YouTube handle or channel URL</p>
-      <form id="search-form">
-        <input 
-          type="text" 
-          id="search-input" 
-          placeholder="@ChrisesStories or paste channel URL"
-          autocomplete="off"
-          spellcheck="false"
-        >
-        <button type="submit" id="search-btn">
-          <span class="btn-text">Search</span>
-          <span class="btn-loading">Searching...</span>
-        </button>
-      </form>
-      <p id="search-error" class="error-message"></p>
+
+      <!-- Subscribers Panel -->
+      <div class="metric-slide" data-metric="subs">
+        <div class="led-content">
+          <svg viewBox="0 0 11 8" class="pixel-icon">
+            <!-- YouTube play button -->
+            <rect x="0" y="0" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="1" y="0" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="2" y="0" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="3" y="0" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="4" y="0" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="5" y="0" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="6" y="0" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="7" y="0" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="8" y="0" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="9" y="0" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="0" y="1" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="1" y="1" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="2" y="1" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="3" y="1" width="0.9" height="0.9" fill="white"/>
+            <rect x="4" y="1" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="5" y="1" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="6" y="1" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="7" y="1" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="8" y="1" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="9" y="1" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="0" y="2" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="1" y="2" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="2" y="2" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="3" y="2" width="0.9" height="0.9" fill="white"/>
+            <rect x="4" y="2" width="0.9" height="0.9" fill="white"/>
+            <rect x="5" y="2" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="6" y="2" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="7" y="2" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="8" y="2" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="9" y="2" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="0" y="3" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="1" y="3" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="2" y="3" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="3" y="3" width="0.9" height="0.9" fill="white"/>
+            <rect x="4" y="3" width="0.9" height="0.9" fill="white"/>
+            <rect x="5" y="3" width="0.9" height="0.9" fill="white"/>
+            <rect x="6" y="3" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="7" y="3" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="8" y="3" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="9" y="3" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="0" y="4" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="1" y="4" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="2" y="4" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="3" y="4" width="0.9" height="0.9" fill="white"/>
+            <rect x="4" y="4" width="0.9" height="0.9" fill="white"/>
+            <rect x="5" y="4" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="6" y="4" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="7" y="4" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="8" y="4" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="9" y="4" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="0" y="5" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="1" y="5" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="2" y="5" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="3" y="5" width="0.9" height="0.9" fill="white"/>
+            <rect x="4" y="5" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="5" y="5" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="6" y="5" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="7" y="5" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="8" y="5" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="9" y="5" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="0" y="6" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="1" y="6" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="2" y="6" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="3" y="6" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="4" y="6" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="5" y="6" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="6" y="6" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="7" y="6" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="8" y="6" width="0.9" height="0.9" fill="#ee0000"/>
+            <rect x="9" y="6" width="0.9" height="0.9" fill="#ee0000"/>
+          </svg>
+          <div class="pixel-number" id="subs-display"></div>
+        </div>
+      </div>
+
+      <!-- Views Panel -->
+      <div class="metric-slide" data-metric="views">
+        <div class="led-content">
+          <svg viewBox="0 0 9 9" class="pixel-icon">
+            <!-- Person/viewer icon -->
+            <rect x="3" y="0" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="4" y="0" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="5" y="0" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="2" y="1" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="3" y="1" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="4" y="1" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="5" y="1" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="6" y="1" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="2" y="2" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="3" y="2" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="4" y="2" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="5" y="2" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="6" y="2" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="3" y="3" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="4" y="3" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="5" y="3" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="1" y="5" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="2" y="5" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="3" y="5" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="4" y="5" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="5" y="5" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="6" y="5" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="7" y="5" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="0" y="6" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="1" y="6" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="2" y="6" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="3" y="6" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="4" y="6" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="5" y="6" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="6" y="6" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="7" y="6" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="8" y="6" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="0" y="7" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="1" y="7" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="2" y="7" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="3" y="7" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="4" y="7" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="5" y="7" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="6" y="7" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="7" y="7" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="8" y="7" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="0" y="8" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="1" y="8" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="2" y="8" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="6" y="8" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="7" y="8" width="0.9" height="0.9" fill="#4488ff"/>
+            <rect x="8" y="8" width="0.9" height="0.9" fill="#4488ff"/>
+          </svg>
+          <div class="pixel-number" id="views-display"></div>
+        </div>
+      </div>
     </div>
 
-    <!-- Confirm Screen -->
-    <div id="confirm-screen" class="screen">
-      <p class="confirm-question">Is this your channel?</p>
-      <div class="channel-card">
-        <img id="channel-avatar" src="" alt="" class="channel-avatar" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23333%22/><text x=%2250%22 y=%2265%22 font-size=%2240%22 fill=%22%23888%22 text-anchor=%22middle%22>?</text></svg>'">
-        <div class="channel-info">
-          <h2 id="channel-name"></h2>
-          <p id="channel-handle" class="channel-handle"></p>
-        </div>
-      </div>
-      <div class="confirm-buttons">
-        <button id="confirm-yes" class="btn-confirm btn-yes">Yes</button>
-        <button id="confirm-no" class="btn-confirm btn-no">No</button>
-      </div>
-    </div>
-
-<!-- Counter Screen - Fullscreen LED Display -->
-    <div id="counter-screen" class="screen">
-      <div class="swipe-container" id="swipe-container">
-        <!-- Likes Panel -->
-        <div class="metric-panel" data-metric="likes">
-          <div class="led-display">
-            <svg viewBox="0 0 10 9" class="pixel-icon-large" id="likes-icon">
-              <!-- Heart icon -->
-              <rect x="1" y="0" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="2" y="0" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="3" y="0" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="6" y="0" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="7" y="0" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="8" y="0" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="0" y="1" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="1" y="1" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="2" y="1" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="3" y="1" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="4" y="1" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="5" y="1" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="6" y="1" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="7" y="1" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="8" y="1" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="9" y="1" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="0" y="2" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="1" y="2" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="2" y="2" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="3" y="2" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="4" y="2" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="5" y="2" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="6" y="2" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="7" y="2" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="8" y="2" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="9" y="2" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="1" y="3" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="2" y="3" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="3" y="3" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="4" y="3" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="5" y="3" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="6" y="3" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="7" y="3" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="8" y="3" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="2" y="4" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="3" y="4" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="4" y="4" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="5" y="4" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="6" y="4" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="7" y="4" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="3" y="5" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="4" y="5" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="5" y="5" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="6" y="5" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="4" y="6" width="0.9" height="0.9" fill="#ff0044"/>
-              <rect x="5" y="6" width="0.9" height="0.9" fill="#ff0044"/>
-            </svg>
-            <div class="pixel-number" id="likes-display"></div>
-          </div>
-        </div>
-
-        <!-- Subscribers Panel -->
-        <div class="metric-panel active" data-metric="subs">
-          <div class="led-display">
-            <svg viewBox="0 0 11 8" class="pixel-icon-large" id="subs-icon">
-              <!-- YouTube play button -->
-              <rect x="0" y="0" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="1" y="0" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="2" y="0" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="3" y="0" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="4" y="0" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="5" y="0" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="6" y="0" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="7" y="0" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="8" y="0" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="9" y="0" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="0" y="1" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="1" y="1" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="2" y="1" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="3" y="1" width="0.9" height="0.9" fill="white"/>
-              <rect x="4" y="1" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="5" y="1" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="6" y="1" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="7" y="1" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="8" y="1" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="9" y="1" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="0" y="2" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="1" y="2" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="2" y="2" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="3" y="2" width="0.9" height="0.9" fill="white"/>
-              <rect x="4" y="2" width="0.9" height="0.9" fill="white"/>
-              <rect x="5" y="2" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="6" y="2" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="7" y="2" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="8" y="2" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="9" y="2" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="0" y="3" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="1" y="3" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="2" y="3" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="3" y="3" width="0.9" height="0.9" fill="white"/>
-              <rect x="4" y="3" width="0.9" height="0.9" fill="white"/>
-              <rect x="5" y="3" width="0.9" height="0.9" fill="white"/>
-              <rect x="6" y="3" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="7" y="3" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="8" y="3" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="9" y="3" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="0" y="4" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="1" y="4" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="2" y="4" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="3" y="4" width="0.9" height="0.9" fill="white"/>
-              <rect x="4" y="4" width="0.9" height="0.9" fill="white"/>
-              <rect x="5" y="4" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="6" y="4" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="7" y="4" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="8" y="4" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="9" y="4" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="0" y="5" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="1" y="5" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="2" y="5" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="3" y="5" width="0.9" height="0.9" fill="white"/>
-              <rect x="4" y="5" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="5" y="5" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="6" y="5" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="7" y="5" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="8" y="5" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="9" y="5" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="0" y="6" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="1" y="6" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="2" y="6" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="3" y="6" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="4" y="6" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="5" y="6" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="6" y="6" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="7" y="6" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="8" y="6" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="9" y="6" width="0.9" height="0.9" fill="#ee0000"/>
-            </svg>
-            <div class="pixel-number" id="subs-display"></div>
-          </div>
-        </div>
-
-        <!-- Views Panel -->
-        <div class="metric-panel" data-metric="views">
-          <div class="led-display">
-            <svg viewBox="0 0 11 7" class="pixel-icon-large" id="views-icon">
-              <!-- Eye icon -->
-              <rect x="3" y="0" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="4" y="0" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="5" y="0" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="6" y="0" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="2" y="1" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="3" y="1" width="0.9" height="0.9" fill="white"/>
-              <rect x="4" y="1" width="0.9" height="0.9" fill="white"/>
-              <rect x="5" y="1" width="0.9" height="0.9" fill="white"/>
-              <rect x="6" y="1" width="0.9" height="0.9" fill="white"/>
-              <rect x="7" y="1" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="1" y="2" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="2" y="2" width="0.9" height="0.9" fill="white"/>
-              <rect x="3" y="2" width="0.9" height="0.9" fill="white"/>
-              <rect x="4" y="2" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="5" y="2" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="6" y="2" width="0.9" height="0.9" fill="white"/>
-              <rect x="7" y="2" width="0.9" height="0.9" fill="white"/>
-              <rect x="8" y="2" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="0" y="3" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="1" y="3" width="0.9" height="0.9" fill="white"/>
-              <rect x="2" y="3" width="0.9" height="0.9" fill="white"/>
-              <rect x="3" y="3" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="4" y="3" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="5" y="3" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="6" y="3" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="7" y="3" width="0.9" height="0.9" fill="white"/>
-              <rect x="8" y="3" width="0.9" height="0.9" fill="white"/>
-              <rect x="9" y="3" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="1" y="4" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="2" y="4" width="0.9" height="0.9" fill="white"/>
-              <rect x="3" y="4" width="0.9" height="0.9" fill="white"/>
-              <rect x="4" y="4" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="5" y="4" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="6" y="4" width="0.9" height="0.9" fill="white"/>
-              <rect x="7" y="4" width="0.9" height="0.9" fill="white"/>
-              <rect x="8" y="4" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="2" y="5" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="3" y="5" width="0.9" height="0.9" fill="white"/>
-              <rect x="4" y="5" width="0.9" height="0.9" fill="white"/>
-              <rect x="5" y="5" width="0.9" height="0.9" fill="white"/>
-              <rect x="6" y="5" width="0.9" height="0.9" fill="white"/>
-              <rect x="7" y="5" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="3" y="6" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="4" y="6" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="5" y="6" width="0.9" height="0.9" fill="#4488ff"/>
-              <rect x="6" y="6" width="0.9" height="0.9" fill="#4488ff"/>
-            </svg>
-            <div class="pixel-number" id="views-display"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="swipe-dots">
-        <span class="dot" data-index="0"></span>
-        <span class="dot active" data-index="1"></span>
-        <span class="dot" data-index="2"></span>
-      </div>
-      
-      <button id="back-btn" class="back-button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M19 12H5M12 19l-7-7 7-7"/>
-        </svg>
-        Back
-      </button>
+    <div class="swipe-dots">
+      <span class="dot" data-index="0"></span>
+      <span class="dot active" data-index="1"></span>
+      <span class="dot" data-index="2"></span>
     </div>
   </div>
 

@@ -1,33 +1,21 @@
-const searchScreen = document.getElementById('search-screen');
-const confirmScreen = document.getElementById('confirm-screen');
-const counterScreen = document.getElementById('counter-screen');
-
-const searchForm = document.getElementById('search-form');
-const searchInput = document.getElementById('search-input');
-const searchBtn = document.getElementById('search-btn');
-const searchError = document.getElementById('search-error');
-
-const channelAvatar = document.getElementById('channel-avatar');
-const channelName = document.getElementById('channel-name');
-const channelHandle = document.getElementById('channel-handle');
-const confirmYes = document.getElementById('confirm-yes');
-const confirmNo = document.getElementById('confirm-no');
-
+const swipeWrapper = document.querySelector('.swipe-wrapper');
+const dots = document.querySelectorAll('.dot');
 const subsDisplay = document.getElementById('subs-display');
 const viewsDisplay = document.getElementById('views-display');
 const likesDisplay = document.getElementById('likes-display');
-const backBtn = document.getElementById('back-btn');
-const swipeContainer = document.getElementById('swipe-container');
-const dots = document.querySelectorAll('.dot');
-const metricPanels = document.querySelectorAll('.metric-panel');
 
-let currentChannel = null;
-let countUpdateInterval = null;
+const CHANNEL_HANDLE = '@ChrisesStories';
 let currentMetricIndex = 1;
 let touchStartX = 0;
 let touchEndX = 0;
+let countUpdateInterval = null;
 
-// 5x7 pixel font for digits
+const currentValues = {
+  subs: 0,
+  views: 0,
+  likes: 0
+};
+
 const PIXEL_DIGITS = {
   '0': [
     [1,1,1,1],
@@ -148,14 +136,13 @@ const PIXEL_DIGITS = {
   ]
 };
 
-function createPixelDigit(char, color = 'white') {
+function createPixelDigit(char) {
   const pattern = PIXEL_DIGITS[char];
-  if (!pattern) return '';
+  if (!pattern) return null;
   
   const div = document.createElement('div');
   div.className = 'pixel-digit';
-  if (color === 'red') div.classList.add('red');
-  if (color === 'blue') div.classList.add('blue');
+  div.dataset.char = char;
   
   for (let row = 0; row < 7; row++) {
     for (let col = 0; col < 4; col++) {
@@ -179,28 +166,72 @@ function formatNumberShort(num) {
   return num.toString();
 }
 
-function renderPixelNumber(container, num, color = 'white') {
-  container.innerHTML = '';
-  const str = formatNumberShort(num);
+function animateDigitRoll(digitEl, fromChar, toChar, delay = 0) {
+  const fromPattern = PIXEL_DIGITS[fromChar];
+  const toPattern = PIXEL_DIGITS[toChar];
+  if (!fromPattern || !toPattern) return;
   
-  for (const char of str) {
-    const digit = createPixelDigit(char, color);
-    if (digit) container.appendChild(digit);
-  }
+  const pixels = digitEl.querySelectorAll('.px');
+  
+  setTimeout(() => {
+    digitEl.classList.add('rolling');
+    
+    for (let row = 0; row < 7; row++) {
+      setTimeout(() => {
+        for (let col = 0; col < 4; col++) {
+          const idx = row * 4 + col;
+          const px = pixels[idx];
+          const shouldBeOn = toPattern[row][col];
+          
+          if (shouldBeOn && !px.classList.contains('on')) {
+            px.classList.add('on', 'flash');
+            setTimeout(() => px.classList.remove('flash'), 200);
+          } else if (!shouldBeOn && px.classList.contains('on')) {
+            px.classList.remove('on');
+          }
+        }
+      }, row * 30);
+    }
+    
+    setTimeout(() => {
+      digitEl.classList.remove('rolling');
+      digitEl.dataset.char = toChar;
+    }, 250);
+  }, delay);
 }
 
-function showScreen(screen) {
-  [searchScreen, confirmScreen, counterScreen].forEach(s => s.classList.remove('active'));
-  screen.classList.add('active');
+function renderPixelNumber(container, num, oldNum = 0) {
+  const newStr = formatNumberShort(num);
+  const oldStr = formatNumberShort(oldNum);
+  const existingDigits = container.querySelectorAll('.pixel-digit');
+  
+  if (existingDigits.length !== newStr.length) {
+    container.innerHTML = '';
+    for (let i = 0; i < newStr.length; i++) {
+      const digit = createPixelDigit(newStr[i]);
+      if (digit) container.appendChild(digit);
+    }
+    return;
+  }
+  
+  for (let i = 0; i < newStr.length; i++) {
+    const newChar = newStr[i];
+    const oldChar = oldStr[i] || '0';
+    const digitEl = existingDigits[i];
+    
+    if (digitEl && digitEl.dataset.char !== newChar) {
+      const delay = (newStr.length - 1 - i) * 80;
+      animateDigitRoll(digitEl, oldChar, newChar, delay);
+    }
+  }
 }
 
 function switchMetric(index) {
   if (index < 0 || index > 2) return;
   currentMetricIndex = index;
   
-  metricPanels.forEach((panel, i) => {
-    panel.classList.toggle('active', i === index);
-  });
+  const offset = index * -33.333;
+  swipeWrapper.style.transform = `translateX(${offset}%)`;
   
   dots.forEach((dot, i) => {
     dot.classList.toggle('active', i === index);
@@ -212,80 +243,60 @@ function handleSwipe() {
   const threshold = 50;
   
   if (Math.abs(diff) > threshold) {
-    if (diff > 0) {
-      if (currentMetricIndex === 1) switchMetric(0);
-      else if (currentMetricIndex === 2) switchMetric(1);
-    } else {
-      if (currentMetricIndex === 1) switchMetric(2);
-      else if (currentMetricIndex === 0) switchMetric(1);
+    if (diff > 0 && currentMetricIndex < 2) {
+      switchMetric(currentMetricIndex + 1);
+    } else if (diff < 0 && currentMetricIndex > 0) {
+      switchMetric(currentMetricIndex - 1);
     }
   }
 }
 
-if (swipeContainer) {
-  swipeContainer.addEventListener('touchstart', (e) => {
-    touchStartX = e.changedTouches[0].screenX;
-  }, { passive: true });
+swipeWrapper.addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
 
-  swipeContainer.addEventListener('touchend', (e) => {
-    touchEndX = e.changedTouches[0].screenX;
-    handleSwipe();
-  }, { passive: true });
+swipeWrapper.addEventListener('touchend', (e) => {
+  touchEndX = e.changedTouches[0].screenX;
+  handleSwipe();
+}, { passive: true });
 
-  swipeContainer.addEventListener('mousedown', (e) => {
-    touchStartX = e.screenX;
-  });
+swipeWrapper.addEventListener('mousedown', (e) => {
+  touchStartX = e.screenX;
+});
 
-  swipeContainer.addEventListener('mouseup', (e) => {
-    touchEndX = e.screenX;
-    handleSwipe();
-  });
-}
+swipeWrapper.addEventListener('mouseup', (e) => {
+  touchEndX = e.screenX;
+  handleSwipe();
+});
 
 dots.forEach((dot, i) => {
   dot.addEventListener('click', () => switchMetric(i));
 });
 
-async function searchChannel(query) {
-  searchBtn.classList.add('loading');
-  searchError.textContent = '';
-  
-  try {
-    const response = await fetch(`/api/search?q=${encodeURIComponent(query)}`);
-    const data = await response.json();
-    
-    if (!response.ok) {
-      throw new Error(data.error || 'Channel not found');
-    }
-    
-    return data;
-  } catch (error) {
-    throw error;
-  } finally {
-    searchBtn.classList.remove('loading');
-  }
-}
-
 async function fetchLiveData() {
-  if (!currentChannel) return;
-  
   try {
-    const countResponse = await fetch(`/api/count/${currentChannel.channelId}?handle=${encodeURIComponent(currentChannel.handle)}`);
+    const countResponse = await fetch(`/api/count/ChrisesStories?handle=${encodeURIComponent(CHANNEL_HANDLE)}`);
     const countData = await countResponse.json();
     
     if (countData.subscriberCount !== undefined && countData.subscriberCount > 0) {
-      renderPixelNumber(subsDisplay, countData.subscriberCount, 'white');
+      const oldSubs = currentValues.subs;
+      currentValues.subs = countData.subscriberCount;
+      renderPixelNumber(subsDisplay, currentValues.subs, oldSubs);
     }
     
-    const statsResponse = await fetch(`/api/stats/${currentChannel.channelId}?handle=${encodeURIComponent(currentChannel.handle)}`);
+    const statsResponse = await fetch(`/api/stats/ChrisesStories?handle=${encodeURIComponent(CHANNEL_HANDLE)}`);
     const statsData = await statsResponse.json();
     
     if (statsData.views !== undefined) {
-      renderPixelNumber(viewsDisplay, statsData.views, 'white');
+      const oldViews = currentValues.views;
+      currentValues.views = statsData.views;
+      renderPixelNumber(viewsDisplay, currentValues.views, oldViews);
     }
     
     if (statsData.likes !== undefined) {
-      renderPixelNumber(likesDisplay, statsData.likes, 'white');
+      const oldLikes = currentValues.likes;
+      currentValues.likes = statsData.likes;
+      renderPixelNumber(likesDisplay, currentValues.likes, oldLikes);
     }
   } catch (error) {
     console.error('Failed to fetch live data:', error);
@@ -293,68 +304,14 @@ async function fetchLiveData() {
 }
 
 function startLiveUpdates() {
-  stopLiveUpdates();
   fetchLiveData();
   countUpdateInterval = setInterval(fetchLiveData, 5000);
 }
 
-function stopLiveUpdates() {
-  if (countUpdateInterval) {
-    clearInterval(countUpdateInterval);
-    countUpdateInterval = null;
-  }
-}
+renderPixelNumber(subsDisplay, 0);
+renderPixelNumber(viewsDisplay, 0);
+renderPixelNumber(likesDisplay, 0);
 
-searchForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const query = searchInput.value.trim();
-  
-  if (!query) {
-    searchError.textContent = 'Please enter a YouTube handle or URL';
-    return;
-  }
-  
-  try {
-    const channel = await searchChannel(query);
-    currentChannel = channel;
-    
-    channelAvatar.src = `/api/avatar?url=${encodeURIComponent(channel.avatar)}`;
-    channelName.textContent = channel.title;
-    channelHandle.textContent = channel.handle;
-    
-    showScreen(confirmScreen);
-  } catch (error) {
-    searchError.textContent = error.message || 'Channel not found. Please check the handle and try again.';
-  }
-});
+switchMetric(1);
 
-confirmYes.addEventListener('click', () => {
-  renderPixelNumber(subsDisplay, 0, 'white');
-  renderPixelNumber(viewsDisplay, 0, 'white');
-  renderPixelNumber(likesDisplay, 0, 'white');
-  
-  currentMetricIndex = 1;
-  switchMetric(1);
-  
-  renderPixelNumber(subsDisplay, currentChannel.subscriberCount, 'white');
-  
-  showScreen(counterScreen);
-  startLiveUpdates();
-});
-
-confirmNo.addEventListener('click', () => {
-  currentChannel = null;
-  searchInput.value = '';
-  showScreen(searchScreen);
-  searchInput.focus();
-});
-
-backBtn.addEventListener('click', () => {
-  stopLiveUpdates();
-  currentChannel = null;
-  searchInput.value = '';
-  showScreen(searchScreen);
-  searchInput.focus();
-});
-
-searchInput.focus();
+startLiveUpdates();
