@@ -310,13 +310,12 @@ body {
 
 .pill-count {
   margin-left: auto;
-  font-family: 'DSEG7 Classic', 'Orbitron', 'Share Tech Mono', 'Courier New', monospace;
-  font-size: 1.5rem;
+  font-family: 'Orbitron', 'Courier New', monospace;
+  font-size: 1.35rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   color: #ffffff;
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.15);
 }
 
 .back-button {
