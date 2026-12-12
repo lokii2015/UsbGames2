@@ -13,8 +13,6 @@ const channelHandle = document.getElementById('channel-handle');
 const confirmYes = document.getElementById('confirm-yes');
 const confirmNo = document.getElementById('confirm-no');
 
-const counterAvatar = document.getElementById('counter-avatar');
-const counterChannelName = document.getElementById('counter-channel-name');
 const subscriberCount = document.getElementById('subscriber-count');
 const backBtn = document.getElementById('back-btn');
 
@@ -131,9 +129,6 @@ searchForm.addEventListener('submit', async (e) => {
 });
 
 confirmYes.addEventListener('click', () => {
-  counterAvatar.src = `/api/avatar?url=${encodeURIComponent(currentChannel.avatar)}`;
-  counterChannelName.textContent = currentChannel.title;
-  
   currentDisplayedCount = 0;
   subscriberCount.textContent = '0';
   animateCount(currentChannel.subscriberCount, 800);
