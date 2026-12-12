@@ -5,7 +5,7 @@ const viewsDisplay = document.getElementById('views-display');
 const likesDisplay = document.getElementById('likes-display');
 
 const CHANNEL_HANDLE = '@ChrisesStories';
-let currentMetricIndex = 1;
+let currentMetric = 'subs';
 let touchStartX = 0;
 let touchEndX = 0;
 let countUpdateInterval = null;
@@ -15,6 +15,8 @@ const currentValues = {
   views: 0,
   likes: 0
 };
+
+const METRIC_ORDER = ['views', 'subs', 'likes'];
 
 const PIXEL_DIGITS = {
   '0': [
@@ -226,12 +228,13 @@ function renderPixelNumber(container, num, oldNum = 0) {
   }
 }
 
-function switchMetric(index) {
-  if (index < 0 || index > 2) return;
-  currentMetricIndex = index;
+function showMetric(metric) {
+  currentMetric = metric;
+  const index = METRIC_ORDER.indexOf(metric);
   
-  const offset = index * -100;
-  swipeWrapper.style.transform = `translateX(${offset}vw)`;
+  // Views=0, Subs=1, Likes=2
+  // translateX(0) = Views, translateX(-100vw) = Subs, translateX(-200vw) = Likes
+  swipeWrapper.style.transform = `translateX(${index * -100}vw)`;
   
   dots.forEach((dot, i) => {
     dot.classList.toggle('active', i === index);
@@ -241,12 +244,19 @@ function switchMetric(index) {
 function handleSwipe() {
   const diff = touchStartX - touchEndX;
   const threshold = 50;
+  const currentIndex = METRIC_ORDER.indexOf(currentMetric);
   
   if (Math.abs(diff) > threshold) {
-    if (diff > 0 && currentMetricIndex < 2) {
-      switchMetric(currentMetricIndex + 1);
-    } else if (diff < 0 && currentMetricIndex > 0) {
-      switchMetric(currentMetricIndex - 1);
+    if (diff > 0) {
+      // Swiped left -> go to higher index (right panel)
+      if (currentIndex < 2) {
+        showMetric(METRIC_ORDER[currentIndex + 1]);
+      }
+    } else {
+      // Swiped right -> go to lower index (left panel)
+      if (currentIndex > 0) {
+        showMetric(METRIC_ORDER[currentIndex - 1]);
+      }
     }
   }
 }
@@ -270,7 +280,7 @@ swipeWrapper.addEventListener('mouseup', (e) => {
 });
 
 dots.forEach((dot, i) => {
-  dot.addEventListener('click', () => switchMetric(i));
+  dot.addEventListener('click', () => showMetric(METRIC_ORDER[i]));
 });
 
 async function fetchLiveData() {
@@ -308,10 +318,13 @@ function startLiveUpdates() {
   countUpdateInterval = setInterval(fetchLiveData, 5000);
 }
 
+// Initialize displays
 renderPixelNumber(subsDisplay, 0);
 renderPixelNumber(viewsDisplay, 0);
 renderPixelNumber(likesDisplay, 0);
 
-switchMetric(1);
+// Start with Subs in the middle
+showMetric('subs');
 
+// Start live updates
 startLiveUpdates();
