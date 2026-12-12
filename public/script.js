@@ -282,6 +282,17 @@ dots.forEach((dot, i) => {
   dot.addEventListener('click', () => showMetric(METRIC_ORDER[i]));
 });
 
+// Keyboard navigation with arrow keys
+document.addEventListener('keydown', (e) => {
+  const currentIndex = METRIC_ORDER.indexOf(currentMetric);
+  
+  if (e.key === 'ArrowRight' && currentIndex < 2) {
+    showMetric(METRIC_ORDER[currentIndex + 1]);
+  } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+    showMetric(METRIC_ORDER[currentIndex - 1]);
+  }
+});
+
 async function fetchLiveData() {
   try {
     const countResponse = await fetch(`/api/count/ChrisesStories?handle=${encodeURIComponent(CHANNEL_HANDLE)}`);
