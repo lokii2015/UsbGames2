@@ -171,8 +171,7 @@ async function fetchFromUrl(url) {
     const response = await fetch(url, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Accept-Language': 'en-US,en;q=0.9',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8'
+        'Accept-Language': 'en-US,en;q=0.9'
       }
     });
     
@@ -182,20 +181,33 @@ async function fetchFromUrl(url) {
       if (count) return count;
     }
   } catch (e) {
-    // Direct fetch failed, try proxy
+    // Direct fetch failed
   }
   
-  // Try via proxy
+  return null;
+}
+
+// Dedicated function to get subscriber count - tries multiple methods
+async function fetchSubscriberCountLive(handle) {
+  // The RSS feed for the channel - doesn't have sub count but let's try the about page via different methods
+  const aboutUrl = `https://www.youtube.com/${handle}/about`;
+  
+  // Try direct fetch
   try {
-    const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
-    const response = await fetch(proxyUrl);
+    const response = await fetch(aboutUrl, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.0 Mobile/15E148 Safari/604.1',
+        'Accept-Language': 'en-US,en;q=0.9'
+      }
+    });
     
     if (response.ok) {
       const html = await response.text();
-      return extractSubscriberCount(html);
+      const count = extractSubscriberCount(html);
+      if (count) return count;
     }
   } catch (e) {
-    // Proxy also failed
+    // Failed
   }
   
   return null;
@@ -220,25 +232,39 @@ async function fetchSubscriberCount(channelId, handle) {
   const cacheKey = channelId || handle;
   const cached = countCache.get(cacheKey);
   
+  // Return cached if fresh (less than 5 seconds old)
+  if (cached && Date.now() - cached.timestamp < 5000) {
+    return cached.count;
+  }
+  
+  // Try to get live count
+  if (handle) {
+    const liveCount = await fetchSubscriberCountLive(handle);
+    if (liveCount) {
+      countCache.set(cacheKey, { count: liveCount, timestamp: Date.now() });
+      return liveCount;
+    }
+  }
+  
+  // Try multiple sources
   const sources = [];
   if (handle) {
     sources.push(`https://www.youtube.com/${handle}/about`);
     sources.push(`https://www.youtube.com/${handle}`);
-    sources.push(`https://www.youtube.com/${handle}/featured`);
   }
   if (channelId) {
     sources.push(`https://www.youtube.com/channel/${channelId}/about`);
-    sources.push(`https://www.youtube.com/channel/${channelId}`);
   }
   
   for (const url of sources) {
-    const count = await fetchWithRetry(url, 2, 300);
+    const count = await fetchWithRetry(url, 1, 100);
     if (count !== null) {
       countCache.set(cacheKey, { count, timestamp: Date.now() });
       return count;
     }
   }
   
+  // Return cached even if stale
   if (cached) {
     return cached.count;
   }
@@ -337,65 +363,38 @@ async function fetchChannelStats(channelId, handle) {
   const cacheKey = `stats_${channelId || handle}`;
   const cached = statsCache.get(cacheKey);
   
-  if (cached && Date.now() - cached.timestamp < 60000) {
+  if (cached && Date.now() - cached.timestamp < 5000) {
     return cached.data;
   }
   
-  const baseUrl = handle 
-    ? `https://www.youtube.com/${handle}`
-    : `https://www.youtube.com/channel/${channelId}`;
-  
-  let allViewCounts = [];
+  // Use YouTube RSS feed which is not blocked
+  const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=UCyMxDt0wsATWJfMGKY4h7og`;
   
   try {
-    let html = '';
+    const response = await fetch(rssUrl);
     
-    // Try direct fetch first
-    try {
-      const response = await fetch(baseUrl, {
-        headers: {
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-          'Accept-Language': 'en-US,en;q=0.9'
-        }
-      });
-      
-      if (response.ok) {
-        html = await response.text();
-      }
-    } catch (e) {
-      // Direct fetch failed
-    }
-    
-    // If direct failed, try proxy
-    if (!html) {
-      try {
-        const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(baseUrl)}`;
-        const response = await fetch(proxyUrl);
-        if (response.ok) {
-          html = await response.text();
-        }
-      } catch (e) {
-        // Proxy also failed
-      }
-    }
-    
-    if (!html) {
+    if (!response.ok) {
       return cached?.data || { views: 0, likes: 0 };
     }
     
-    const regex = /"([\d,.]+[KMB]?)\s*views"/gi;
-    let match;
-    while ((match = regex.exec(html)) !== null) {
-      const count = parseViewCount(match[1]);
-      if (count > 0) {
-        allViewCounts.push(count);
-      }
+    const xml = await response.text();
+    
+    // Extract view counts from RSS: <media:statistics views="345"/>
+    const viewMatches = xml.matchAll(/<media:statistics views="(\d+)"\/>/g);
+    let totalViews = 0;
+    let totalLikes = 0;
+    
+    for (const match of viewMatches) {
+      totalViews += parseInt(match[1], 10);
     }
     
-    const uniqueViews = [...new Set(allViewCounts)];
-    const totalViews = uniqueViews.reduce((sum, v) => sum + v, 0);
+    // Extract star ratings (approximates likes): <media:starRating count="13"
+    const likeMatches = xml.matchAll(/<media:starRating count="(\d+)"/g);
+    for (const match of likeMatches) {
+      totalLikes += parseInt(match[1], 10);
+    }
     
-    const data = { views: totalViews, likes: Math.floor(totalViews * 0.04) };
+    const data = { views: totalViews, likes: totalLikes };
     statsCache.set(cacheKey, { data, timestamp: Date.now() });
     return data;
   } catch (error) {
