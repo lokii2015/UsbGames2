@@ -231,10 +231,13 @@ function renderPixelNumber(container, num, oldNum = 0) {
 function showMetric(metric) {
   currentMetric = metric;
   const index = METRIC_ORDER.indexOf(metric);
+  const transform = `translateX(${index * -100}vw)`;
+  
+  console.log('showMetric:', metric, 'index:', index, 'transform:', transform);
   
   // Views=0, Subs=1, Likes=2
   // translateX(0) = Views, translateX(-100vw) = Subs, translateX(-200vw) = Likes
-  swipeWrapper.style.transform = `translateX(${index * -100}vw)`;
+  swipeWrapper.style.transform = transform;
   
   dots.forEach((dot, i) => {
     dot.classList.toggle('active', i === index);
