@@ -249,34 +249,46 @@ body {
 .subscriber-pill {
   display: inline-flex;
   align-items: center;
-  gap: 20px;
-  background: linear-gradient(145deg, #2d2d2d 0%, #1f1f1f 100%);
-  padding: 24px 40px;
-  border-radius: 60px;
+  gap: 16px;
+  background: #1a1a1a;
+  padding: 16px 28px 16px 16px;
+  border-radius: 12px;
   box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+    0 4px 20px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.03);
   margin-bottom: 16px;
 }
 
 .pill-icon {
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
   flex-shrink: 0;
+  background: #FF0000;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pill-icon svg {
+  width: 28px;
+  height: 28px;
 }
 
 .pill-icon svg rect {
-  rx: 8;
+  display: none;
+}
+
+.pill-icon svg polygon {
+  fill: white;
 }
 
 .pill-count {
-  font-size: 3.5rem;
+  font-size: 3rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -1px;
-  min-width: 120px;
+  letter-spacing: 0;
+  min-width: 60px;
   text-align: left;
 }
 
@@ -318,8 +330,8 @@ body {
   }
   
   .subscriber-pill {
-    padding: 20px 28px;
-    gap: 16px;
+    padding: 14px 24px 14px 14px;
+    gap: 14px;
   }
   
   .pill-icon {
@@ -327,9 +339,14 @@ body {
     height: 44px;
   }
   
+  .pill-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  
   .pill-count {
-    font-size: 2.5rem;
-    min-width: 90px;
+    font-size: 2.25rem;
+    min-width: 50px;
   }
   
   .channel-card {

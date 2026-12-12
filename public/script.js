@@ -84,7 +84,7 @@ async function fetchLiveCount() {
     const response = await fetch(`/api/count/${currentChannel.channelId}?handle=${encodeURIComponent(currentChannel.handle)}`);
     const data = await response.json();
     
-    if (response.ok && data.subscriberCount !== undefined) {
+    if (data.subscriberCount !== undefined && data.subscriberCount > 0) {
       if (data.subscriberCount !== currentDisplayedCount) {
         animateCount(data.subscriberCount);
       }

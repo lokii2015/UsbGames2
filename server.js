@@ -4,6 +4,9 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+const countCache = new Map();
+const CACHE_TTL = 60000;
+
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json());
 
@@ -124,43 +127,101 @@ function parseSubscriberText(text) {
   return Math.round(num);
 }
 
-async function fetchSubscriberCount(channelId, handle) {
-  const channelUrl = handle 
-    ? `https://www.youtube.com/${handle}` 
-    : `https://www.youtube.com/channel/${channelId}`;
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function extractSubscriberCount(html) {
+  const patterns = [
+    /"content":"([\d,\.]+[KMB]?)\s*subscribers?"/i,
+    /"text":"([\d,\.]+[KMB]?)\s*subscribers?"/i,
+    /"simpleText":"([\d,\.]+[KMB]?)\s*subscribers?"/i,
+    /"label":"([\d,\.]+)\s*(million|thousand|billion)?\s*subscribers?"/i,
+    /subscriberCountText[^}]*"simpleText":"([^"]+)"/i
+  ];
   
-  try {
-    const response = await fetch(channelUrl, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Accept-Language': 'en-US,en;q=0.9',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
-        'Cache-Control': 'no-cache',
-        'Pragma': 'no-cache'
+  for (const pattern of patterns) {
+    const match = html.match(pattern);
+    if (match) {
+      let text = match[1];
+      if (match[2]) {
+        const multipliers = { thousand: 1000, million: 1000000, billion: 1000000000 };
+        const mult = multipliers[match[2].toLowerCase()];
+        if (mult) {
+          return Math.round(parseFloat(text.replace(/,/g, '')) * mult);
+        }
       }
-    });
-    
-    if (!response.ok) {
-      return null;
+      return parseSubscriberText(text);
     }
-    
-    const html = await response.text();
-    
-    const subContentMatch = html.match(/"content":"([\d,\.]+[KMB]?)\s*subscribers?"/i);
-    if (subContentMatch) {
-      return parseSubscriberText(subContentMatch[1]);
-    }
-    
-    const subTextMatch = html.match(/"text":"([\d,\.]+[KMB]?)\s*subscribers?"/i);
-    if (subTextMatch) {
-      return parseSubscriberText(subTextMatch[1]);
-    }
-    
-    return null;
-  } catch (error) {
-    console.error('Error fetching subscriber count:', error.message);
-    return null;
   }
+  return null;
+}
+
+async function fetchFromUrl(url) {
+  const userAgents = [
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
+  ];
+  
+  const response = await fetch(url, {
+    headers: {
+      'User-Agent': userAgents[Math.floor(Math.random() * userAgents.length)],
+      'Accept-Language': 'en-US,en;q=0.9',
+      'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8'
+    }
+  });
+  
+  if (!response.ok) return null;
+  
+  const html = await response.text();
+  return extractSubscriberCount(html);
+}
+
+async function fetchWithRetry(url, retries = 3, baseDelay = 500) {
+  for (let i = 0; i < retries; i++) {
+    try {
+      const count = await fetchFromUrl(url);
+      if (count !== null) return count;
+    } catch (error) {
+      console.error(`Attempt ${i + 1} failed for ${url}:`, error.message);
+    }
+    if (i < retries - 1) {
+      await sleep(baseDelay * Math.pow(2, i));
+    }
+  }
+  return null;
+}
+
+async function fetchSubscriberCount(channelId, handle) {
+  const cacheKey = channelId || handle;
+  const cached = countCache.get(cacheKey);
+  
+  const sources = [];
+  if (handle) {
+    sources.push(`https://www.youtube.com/${handle}/about`);
+    sources.push(`https://www.youtube.com/${handle}`);
+    sources.push(`https://www.youtube.com/${handle}/featured`);
+  }
+  if (channelId) {
+    sources.push(`https://www.youtube.com/channel/${channelId}/about`);
+    sources.push(`https://www.youtube.com/channel/${channelId}`);
+  }
+  
+  for (const url of sources) {
+    const count = await fetchWithRetry(url, 2, 300);
+    if (count !== null) {
+      countCache.set(cacheKey, { count, timestamp: Date.now() });
+      return count;
+    }
+  }
+  
+  if (cached) {
+    console.log(`Using cached count for ${cacheKey}: ${cached.count}`);
+    return cached.count;
+  }
+  
+  return null;
 }
 
 app.get('/api/search', async (req, res) => {
@@ -225,17 +286,30 @@ app.get('/api/count/:channelId', async (req, res) => {
     return res.status(400).json({ error: 'Channel ID is required' });
   }
   
+  const cacheKey = channelId || handle;
+  const cached = countCache.get(cacheKey);
+  
   const count = await fetchSubscriberCount(channelId, handle);
   
-  if (count === null) {
-    return res.status(500).json({ error: 'Failed to fetch subscriber count' });
+  if (count !== null) {
+    return res.json({ 
+      channelId, 
+      subscriberCount: count,
+      timestamp: Date.now(),
+      cached: false
+    });
   }
   
-  res.json({ 
-    channelId, 
-    subscriberCount: count,
-    timestamp: Date.now()
-  });
+  if (cached) {
+    return res.json({ 
+      channelId, 
+      subscriberCount: cached.count,
+      timestamp: cached.timestamp,
+      cached: true
+    });
+  }
+  
+  return res.status(500).json({ error: 'Failed to fetch subscriber count' });
 });
 
 app.get('*', (req, res) => {
