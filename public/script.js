@@ -13,9 +13,9 @@ const channelHandle = document.getElementById('channel-handle');
 const confirmYes = document.getElementById('confirm-yes');
 const confirmNo = document.getElementById('confirm-no');
 
-const subscriberCount = document.getElementById('subscriber-count');
-const viewsCount = document.getElementById('views-count');
-const likesCount = document.getElementById('likes-count');
+const subsDisplay = document.getElementById('subs-display');
+const viewsDisplay = document.getElementById('views-display');
+const likesDisplay = document.getElementById('likes-display');
 const backBtn = document.getElementById('back-btn');
 const swipeContainer = document.getElementById('swipe-container');
 const dots = document.querySelectorAll('.dot');
@@ -23,51 +23,179 @@ const metricPanels = document.querySelectorAll('.metric-panel');
 
 let currentChannel = null;
 let countUpdateInterval = null;
-let currentMetricIndex = 1; // 0=likes, 1=subs, 2=views
-let displayedCounts = { subs: 0, views: 0, likes: 0 };
+let currentMetricIndex = 1;
 let touchStartX = 0;
 let touchEndX = 0;
+
+// 5x7 pixel font for digits
+const PIXEL_DIGITS = {
+  '0': [
+    [1,1,1,1],
+    [1,0,0,1],
+    [1,0,0,1],
+    [1,0,0,1],
+    [1,0,0,1],
+    [1,0,0,1],
+    [1,1,1,1]
+  ],
+  '1': [
+    [0,0,1,0],
+    [0,1,1,0],
+    [0,0,1,0],
+    [0,0,1,0],
+    [0,0,1,0],
+    [0,0,1,0],
+    [0,1,1,1]
+  ],
+  '2': [
+    [1,1,1,1],
+    [0,0,0,1],
+    [0,0,0,1],
+    [1,1,1,1],
+    [1,0,0,0],
+    [1,0,0,0],
+    [1,1,1,1]
+  ],
+  '3': [
+    [1,1,1,1],
+    [0,0,0,1],
+    [0,0,0,1],
+    [1,1,1,1],
+    [0,0,0,1],
+    [0,0,0,1],
+    [1,1,1,1]
+  ],
+  '4': [
+    [1,0,0,1],
+    [1,0,0,1],
+    [1,0,0,1],
+    [1,1,1,1],
+    [0,0,0,1],
+    [0,0,0,1],
+    [0,0,0,1]
+  ],
+  '5': [
+    [1,1,1,1],
+    [1,0,0,0],
+    [1,0,0,0],
+    [1,1,1,1],
+    [0,0,0,1],
+    [0,0,0,1],
+    [1,1,1,1]
+  ],
+  '6': [
+    [1,1,1,1],
+    [1,0,0,0],
+    [1,0,0,0],
+    [1,1,1,1],
+    [1,0,0,1],
+    [1,0,0,1],
+    [1,1,1,1]
+  ],
+  '7': [
+    [1,1,1,1],
+    [0,0,0,1],
+    [0,0,0,1],
+    [0,0,1,0],
+    [0,0,1,0],
+    [0,1,0,0],
+    [0,1,0,0]
+  ],
+  '8': [
+    [1,1,1,1],
+    [1,0,0,1],
+    [1,0,0,1],
+    [1,1,1,1],
+    [1,0,0,1],
+    [1,0,0,1],
+    [1,1,1,1]
+  ],
+  '9': [
+    [1,1,1,1],
+    [1,0,0,1],
+    [1,0,0,1],
+    [1,1,1,1],
+    [0,0,0,1],
+    [0,0,0,1],
+    [1,1,1,1]
+  ],
+  'K': [
+    [1,0,0,1],
+    [1,0,1,0],
+    [1,1,0,0],
+    [1,1,0,0],
+    [1,0,1,0],
+    [1,0,0,1],
+    [1,0,0,1]
+  ],
+  'M': [
+    [1,0,0,1],
+    [1,1,1,1],
+    [1,1,1,1],
+    [1,0,0,1],
+    [1,0,0,1],
+    [1,0,0,1],
+    [1,0,0,1]
+  ],
+  '.': [
+    [0,0,0,0],
+    [0,0,0,0],
+    [0,0,0,0],
+    [0,0,0,0],
+    [0,0,0,0],
+    [0,1,1,0],
+    [0,1,1,0]
+  ]
+};
+
+function createPixelDigit(char, color = 'white') {
+  const pattern = PIXEL_DIGITS[char];
+  if (!pattern) return '';
+  
+  const div = document.createElement('div');
+  div.className = 'pixel-digit';
+  if (color === 'red') div.classList.add('red');
+  if (color === 'blue') div.classList.add('blue');
+  
+  for (let row = 0; row < 7; row++) {
+    for (let col = 0; col < 4; col++) {
+      const px = document.createElement('div');
+      px.className = 'px' + (pattern[row][col] ? ' on' : '');
+      div.appendChild(px);
+    }
+  }
+  
+  return div;
+}
+
+function formatNumberShort(num) {
+  if (num >= 1000000) {
+    return (num / 1000000).toFixed(1) + 'M';
+  } else if (num >= 10000) {
+    return (num / 1000).toFixed(0) + 'K';
+  } else if (num >= 1000) {
+    return (num / 1000).toFixed(1) + 'K';
+  }
+  return num.toString();
+}
+
+function renderPixelNumber(container, num, color = 'white') {
+  container.innerHTML = '';
+  const str = formatNumberShort(num);
+  
+  for (const char of str) {
+    const digit = createPixelDigit(char, color);
+    if (digit) container.appendChild(digit);
+  }
+}
 
 function showScreen(screen) {
   [searchScreen, confirmScreen, counterScreen].forEach(s => s.classList.remove('active'));
   screen.classList.add('active');
 }
 
-function formatNumber(num) {
-  if (num >= 1000000) {
-    return (num / 1000000).toFixed(1) + 'M';
-  } else if (num >= 1000) {
-    return (num / 1000).toFixed(1) + 'K';
-  }
-  return num.toLocaleString('en-US');
-}
-
-function animateCount(element, targetCount, key, duration = 500) {
-  const startCount = displayedCounts[key];
-  const diff = targetCount - startCount;
-  const startTime = performance.now();
-  
-  function update(currentTime) {
-    const elapsed = currentTime - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    
-    const easeOut = 1 - Math.pow(1 - progress, 3);
-    const currentCount = Math.round(startCount + diff * easeOut);
-    
-    element.textContent = formatNumber(currentCount);
-    displayedCounts[key] = currentCount;
-    
-    if (progress < 1) {
-      requestAnimationFrame(update);
-    }
-  }
-  
-  requestAnimationFrame(update);
-}
-
 function switchMetric(index) {
   if (index < 0 || index > 2) return;
-  
   currentMetricIndex = index;
   
   metricPanels.forEach((panel, i) => {
@@ -85,18 +213,15 @@ function handleSwipe() {
   
   if (Math.abs(diff) > threshold) {
     if (diff > 0) {
-      // Swipe left
-      if (currentMetricIndex === 1) switchMetric(0); // subs -> likes
-      else if (currentMetricIndex === 2) switchMetric(1); // views -> subs
+      if (currentMetricIndex === 1) switchMetric(0);
+      else if (currentMetricIndex === 2) switchMetric(1);
     } else {
-      // Swipe right
-      if (currentMetricIndex === 1) switchMetric(2); // subs -> views
-      else if (currentMetricIndex === 0) switchMetric(1); // likes -> subs
+      if (currentMetricIndex === 1) switchMetric(2);
+      else if (currentMetricIndex === 0) switchMetric(1);
     }
   }
 }
 
-// Touch events for swipe
 if (swipeContainer) {
   swipeContainer.addEventListener('touchstart', (e) => {
     touchStartX = e.changedTouches[0].screenX;
@@ -107,7 +232,6 @@ if (swipeContainer) {
     handleSwipe();
   }, { passive: true });
 
-  // Mouse events for desktop
   swipeContainer.addEventListener('mousedown', (e) => {
     touchStartX = e.screenX;
   });
@@ -118,7 +242,6 @@ if (swipeContainer) {
   });
 }
 
-// Click on dots
 dots.forEach((dot, i) => {
   dot.addEventListener('click', () => switchMetric(i));
 });
@@ -147,30 +270,22 @@ async function fetchLiveData() {
   if (!currentChannel) return;
   
   try {
-    // Fetch subscriber count
     const countResponse = await fetch(`/api/count/${currentChannel.channelId}?handle=${encodeURIComponent(currentChannel.handle)}`);
     const countData = await countResponse.json();
     
     if (countData.subscriberCount !== undefined && countData.subscriberCount > 0) {
-      if (countData.subscriberCount !== displayedCounts.subs) {
-        animateCount(subscriberCount, countData.subscriberCount, 'subs');
-      }
+      renderPixelNumber(subsDisplay, countData.subscriberCount, 'white');
     }
     
-    // Fetch stats (views, likes)
     const statsResponse = await fetch(`/api/stats/${currentChannel.channelId}?handle=${encodeURIComponent(currentChannel.handle)}`);
     const statsData = await statsResponse.json();
     
     if (statsData.views !== undefined) {
-      if (statsData.views !== displayedCounts.views) {
-        animateCount(viewsCount, statsData.views, 'views');
-      }
+      renderPixelNumber(viewsDisplay, statsData.views, 'white');
     }
     
     if (statsData.likes !== undefined) {
-      if (statsData.likes !== displayedCounts.likes) {
-        animateCount(likesCount, statsData.likes, 'likes');
-      }
+      renderPixelNumber(likesDisplay, statsData.likes, 'white');
     }
   } catch (error) {
     console.error('Failed to fetch live data:', error);
@@ -214,17 +329,14 @@ searchForm.addEventListener('submit', async (e) => {
 });
 
 confirmYes.addEventListener('click', () => {
-  displayedCounts = { subs: 0, views: 0, likes: 0 };
-  subscriberCount.textContent = '0';
-  viewsCount.textContent = '0';
-  likesCount.textContent = '0';
+  renderPixelNumber(subsDisplay, 0, 'white');
+  renderPixelNumber(viewsDisplay, 0, 'white');
+  renderPixelNumber(likesDisplay, 0, 'white');
   
-  // Start with subs panel
   currentMetricIndex = 1;
   switchMetric(1);
   
-  // Initial animation
-  animateCount(subscriberCount, currentChannel.subscriberCount, 'subs', 800);
+  renderPixelNumber(subsDisplay, currentChannel.subscriberCount, 'white');
   
   showScreen(counterScreen);
   startLiveUpdates();
@@ -240,7 +352,6 @@ confirmNo.addEventListener('click', () => {
 backBtn.addEventListener('click', () => {
   stopLiveUpdates();
   currentChannel = null;
-  displayedCounts = { subs: 0, views: 0, likes: 0 };
   searchInput.value = '';
   showScreen(searchScreen);
   searchInput.focus();
