@@ -315,46 +315,53 @@ async function fetchChannelStats(channelId, handle) {
   const cacheKey = `stats_${channelId || handle}`;
   const cached = statsCache.get(cacheKey);
   
-  if (cached && Date.now() - cached.timestamp < 60000) {
-    return cached.data;
-  }
+  // Skip cache for now to debug
+  // if (cached && Date.now() - cached.timestamp < 60000) {
+  //   return cached.data;
+  // }
   
   const baseUrl = handle 
     ? `https://www.youtube.com/${handle}`
     : `https://www.youtube.com/channel/${channelId}`;
   
-  // Fetch from multiple pages to get all videos
-  const pages = ['', '/videos', '/shorts'];
   let allViewCounts = [];
   
   try {
-    for (const page of pages) {
-      const response = await fetch(baseUrl + page, {
-        headers: {
-          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-          'Accept-Language': 'en-US,en;q=0.9'
-        }
-      });
-      
-      if (!response.ok) continue;
-      
-      const html = await response.text();
-      
-      // Find all view counts in format "X views" or "X.XK views"
-      const viewMatches = html.matchAll(/"([\d,.]+[KMB]?)\s*views"/gi);
-      for (const match of viewMatches) {
-        const count = parseViewCount(match[1]);
-        if (count > 0) {
-          allViewCounts.push(count);
-        }
+    // Just fetch the main channel page which shows all content
+    const response = await fetch(baseUrl, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'Accept-Language': 'en-US,en;q=0.9'
+      }
+    });
+    
+    if (!response.ok) {
+      console.error('Failed to fetch channel:', response.status);
+      return cached?.data || { views: 0, likes: 0 };
+    }
+    
+    const html = await response.text();
+    
+    // Find all view counts - pattern: "219 views" or "1.1K views"
+    const regex = /"([\d,.]+[KMB]?)\s*views"/gi;
+    let match;
+    while ((match = regex.exec(html)) !== null) {
+      const count = parseViewCount(match[1]);
+      console.log('Found view count:', match[1], '=', count);
+      if (count > 0) {
+        allViewCounts.push(count);
       }
     }
+    
+    console.log('All view counts found:', allViewCounts);
     
     // Remove duplicates and sum
     const uniqueViews = [...new Set(allViewCounts)];
     const totalViews = uniqueViews.reduce((sum, v) => sum + v, 0);
     
-    // Estimate likes as ~4% of views (rough average)
+    console.log('Unique views:', uniqueViews, 'Total:', totalViews);
+    
+    // Estimate likes as ~4% of views
     const data = { views: totalViews, likes: Math.floor(totalViews * 0.04) };
     statsCache.set(cacheKey, { data, timestamp: Date.now() });
     return data;
