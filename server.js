@@ -186,6 +186,37 @@ app.get('/api/search', async (req, res) => {
   res.json(channelData);
 });
 
+app.get('/api/avatar', async (req, res) => {
+  const { url } = req.query;
+  
+  if (!url) {
+    return res.status(400).send('URL parameter required');
+  }
+  
+  try {
+    const response = await fetch(url, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'Referer': 'https://www.youtube.com/'
+      }
+    });
+    
+    if (!response.ok) {
+      return res.status(response.status).send('Failed to fetch image');
+    }
+    
+    const contentType = response.headers.get('content-type');
+    res.set('Content-Type', contentType || 'image/jpeg');
+    res.set('Cache-Control', 'public, max-age=86400');
+    
+    const buffer = await response.arrayBuffer();
+    res.send(Buffer.from(buffer));
+  } catch (error) {
+    console.error('Avatar proxy error:', error.message);
+    res.status(500).send('Failed to fetch avatar');
+  }
+});
+
 app.get('/api/count/:channelId', async (req, res) => {
   const { channelId } = req.params;
   const { handle } = req.query;

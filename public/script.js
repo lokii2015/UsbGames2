@@ -120,7 +120,7 @@ searchForm.addEventListener('submit', async (e) => {
     const channel = await searchChannel(query);
     currentChannel = channel;
     
-    channelAvatar.src = channel.avatar;
+    channelAvatar.src = `/api/avatar?url=${encodeURIComponent(channel.avatar)}`;
     channelName.textContent = channel.title;
     channelHandle.textContent = channel.handle;
     
@@ -131,7 +131,7 @@ searchForm.addEventListener('submit', async (e) => {
 });
 
 confirmYes.addEventListener('click', () => {
-  counterAvatar.src = currentChannel.avatar;
+  counterAvatar.src = `/api/avatar?url=${encodeURIComponent(currentChannel.avatar)}`;
   counterChannelName.textContent = currentChannel.title;
   
   currentDisplayedCount = 0;
