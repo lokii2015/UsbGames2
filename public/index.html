@@ -6,7 +6,7 @@
   <title>YouTube Subscriber Counter</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect fill='%23FF0000' rx='4' width='24' height='24'/><polygon fill='white' points='10,8 16,12 10,16'/></svg>">
 </head>
@@ -56,13 +56,57 @@
 
 <!-- Counter Screen -->
     <div id="counter-screen" class="screen">
-      <div class="subscriber-pill">
-        <div class="pill-icon">
-          <svg viewBox="0 0 24 24">
-            <polygon fill="white" points="9,6 18,12 9,18"/>
-          </svg>
+      <div class="device-case">
+        <div class="subscriber-pill">
+          <div class="pill-icon">
+            <!-- Pixel YouTube icon -->
+            <svg viewBox="0 0 9 7" class="pixel-icon">
+              <rect x="0" y="0" width="1" height="1" fill="#dd0000"/>
+              <rect x="1" y="0" width="1" height="1" fill="#dd0000"/>
+              <rect x="2" y="0" width="1" height="1" fill="#dd0000"/>
+              <rect x="3" y="0" width="1" height="1" fill="#dd0000"/>
+              <rect x="4" y="0" width="1" height="1" fill="#dd0000"/>
+              <rect x="5" y="0" width="1" height="1" fill="#dd0000"/>
+              <rect x="6" y="0" width="1" height="1" fill="#dd0000"/>
+              <rect x="0" y="1" width="1" height="1" fill="#dd0000"/>
+              <rect x="1" y="1" width="1" height="1" fill="#dd0000"/>
+              <rect x="2" y="1" width="1" height="1" fill="#dd0000"/>
+              <rect x="3" y="1" width="1" height="1" fill="white"/>
+              <rect x="4" y="1" width="1" height="1" fill="#dd0000"/>
+              <rect x="5" y="1" width="1" height="1" fill="#dd0000"/>
+              <rect x="6" y="1" width="1" height="1" fill="#dd0000"/>
+              <rect x="0" y="2" width="1" height="1" fill="#dd0000"/>
+              <rect x="1" y="2" width="1" height="1" fill="#dd0000"/>
+              <rect x="2" y="2" width="1" height="1" fill="#dd0000"/>
+              <rect x="3" y="2" width="1" height="1" fill="white"/>
+              <rect x="4" y="2" width="1" height="1" fill="white"/>
+              <rect x="5" y="2" width="1" height="1" fill="#dd0000"/>
+              <rect x="6" y="2" width="1" height="1" fill="#dd0000"/>
+              <rect x="0" y="3" width="1" height="1" fill="#dd0000"/>
+              <rect x="1" y="3" width="1" height="1" fill="#dd0000"/>
+              <rect x="2" y="3" width="1" height="1" fill="#dd0000"/>
+              <rect x="3" y="3" width="1" height="1" fill="white"/>
+              <rect x="4" y="3" width="1" height="1" fill="#dd0000"/>
+              <rect x="5" y="3" width="1" height="1" fill="#dd0000"/>
+              <rect x="6" y="3" width="1" height="1" fill="#dd0000"/>
+              <rect x="0" y="4" width="1" height="1" fill="#dd0000"/>
+              <rect x="1" y="4" width="1" height="1" fill="#dd0000"/>
+              <rect x="2" y="4" width="1" height="1" fill="#dd0000"/>
+              <rect x="3" y="4" width="1" height="1" fill="#dd0000"/>
+              <rect x="4" y="4" width="1" height="1" fill="#dd0000"/>
+              <rect x="5" y="4" width="1" height="1" fill="#dd0000"/>
+              <rect x="6" y="4" width="1" height="1" fill="#dd0000"/>
+              <rect x="0" y="5" width="1" height="1" fill="#dd0000"/>
+              <rect x="1" y="5" width="1" height="1" fill="#dd0000"/>
+              <rect x="2" y="5" width="1" height="1" fill="#dd0000"/>
+              <rect x="3" y="5" width="1" height="1" fill="#dd0000"/>
+              <rect x="4" y="5" width="1" height="1" fill="#dd0000"/>
+              <rect x="5" y="5" width="1" height="1" fill="#dd0000"/>
+              <rect x="6" y="5" width="1" height="1" fill="#dd0000"/>
+            </svg>
+          </div>
+          <div class="pill-count" id="subscriber-count">0</div>
         </div>
-        <div class="pill-count" id="subscriber-count">0</div>
       </div>
       
       <button id="back-btn" class="back-button">
