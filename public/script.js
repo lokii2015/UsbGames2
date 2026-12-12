@@ -233,10 +233,6 @@ function showMetric(metric) {
   const index = METRIC_ORDER.indexOf(metric);
   const transform = `translateX(${index * -100}vw)`;
   
-  console.log('showMetric:', metric, 'index:', index, 'transform:', transform);
-  
-  // Views=0, Subs=1, Likes=2
-  // translateX(0) = Views, translateX(-100vw) = Subs, translateX(-200vw) = Likes
   swipeWrapper.style.transform = transform;
   
   dots.forEach((dot, i) => {
@@ -290,7 +286,6 @@ async function fetchLiveData() {
   try {
     const countResponse = await fetch(`/api/count/ChrisesStories?handle=${encodeURIComponent(CHANNEL_HANDLE)}`);
     const countData = await countResponse.json();
-    console.log('countData:', countData);
     
     if (countData.subscriberCount !== undefined && countData.subscriberCount > 0) {
       const oldSubs = currentValues.subs;
@@ -300,12 +295,10 @@ async function fetchLiveData() {
     
     const statsResponse = await fetch(`/api/stats/ChrisesStories?handle=${encodeURIComponent(CHANNEL_HANDLE)}`);
     const statsData = await statsResponse.json();
-    console.log('statsData:', statsData);
     
     if (statsData.views !== undefined) {
       const oldViews = currentValues.views;
       currentValues.views = statsData.views;
-      console.log('Rendering views:', currentValues.views, 'to', viewsDisplay);
       if (viewsDisplay) renderPixelNumber(viewsDisplay, currentValues.views, oldViews);
     }
     
@@ -315,21 +308,16 @@ async function fetchLiveData() {
       if (likesDisplay) renderPixelNumber(likesDisplay, currentValues.likes, oldLikes);
     }
   } catch (error) {
-    console.error('Failed to fetch live data:', error);
+    // Silent fail - will retry on next interval
   }
 }
 
 function startLiveUpdates() {
   fetchLiveData();
-  countUpdateInterval = setInterval(fetchLiveData, 5000);
+  countUpdateInterval = setInterval(fetchLiveData, 2000);
 }
 
-// Initialize displays with loading state
-console.log('Initializing displays...');
-console.log('subsDisplay:', subsDisplay);
-console.log('viewsDisplay:', viewsDisplay);
-console.log('likesDisplay:', likesDisplay);
-
+// Initialize displays
 if (subsDisplay) renderPixelNumber(subsDisplay, 0);
 if (viewsDisplay) renderPixelNumber(viewsDisplay, 0);
 if (likesDisplay) renderPixelNumber(likesDisplay, 0);
