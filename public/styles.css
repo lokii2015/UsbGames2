@@ -228,6 +228,53 @@ body {
   justify-content: center;
   min-height: 85vh;
   background: #0a0a0a;
+  overflow: hidden;
+}
+
+.swipe-container {
+  display: flex;
+  transition: transform 0.3s ease-out;
+  touch-action: pan-x;
+  width: 100%;
+  justify-content: center;
+}
+
+.metric-panel {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.3s, transform 0.3s;
+  position: absolute;
+  pointer-events: none;
+}
+
+.metric-panel.active {
+  opacity: 1;
+  transform: scale(1);
+  position: relative;
+  pointer-events: auto;
+}
+
+.swipe-dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #333;
+  transition: background 0.3s;
+  cursor: pointer;
+}
+
+.dot.active {
+  background: #666;
 }
 
 .device-case {

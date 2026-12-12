@@ -56,63 +56,153 @@
 
 <!-- Counter Screen -->
     <div id="counter-screen" class="screen">
-      <div class="device-case">
-        <div class="subscriber-pill">
-          <div class="pill-icon">
-            <!-- Pixel YouTube icon - 7x6 grid with gaps -->
-            <svg viewBox="0 0 7.4 6.4" class="pixel-icon">
-              <!-- Row 0 -->
-              <rect x="0" y="0" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="1.05" y="0" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="2.1" y="0" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="3.15" y="0" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="4.2" y="0" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="5.25" y="0" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="6.3" y="0" width="0.9" height="0.9" fill="#ee0000"/>
-              <!-- Row 1 -->
-              <rect x="0" y="1.05" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="1.05" y="1.05" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="2.1" y="1.05" width="0.9" height="0.9" fill="white"/>
-              <rect x="3.15" y="1.05" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="4.2" y="1.05" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="5.25" y="1.05" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="6.3" y="1.05" width="0.9" height="0.9" fill="#ee0000"/>
-              <!-- Row 2 -->
-              <rect x="0" y="2.1" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="1.05" y="2.1" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="2.1" y="2.1" width="0.9" height="0.9" fill="white"/>
-              <rect x="3.15" y="2.1" width="0.9" height="0.9" fill="white"/>
-              <rect x="4.2" y="2.1" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="5.25" y="2.1" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="6.3" y="2.1" width="0.9" height="0.9" fill="#ee0000"/>
-              <!-- Row 3 -->
-              <rect x="0" y="3.15" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="1.05" y="3.15" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="2.1" y="3.15" width="0.9" height="0.9" fill="white"/>
-              <rect x="3.15" y="3.15" width="0.9" height="0.9" fill="white"/>
-              <rect x="4.2" y="3.15" width="0.9" height="0.9" fill="white"/>
-              <rect x="5.25" y="3.15" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="6.3" y="3.15" width="0.9" height="0.9" fill="#ee0000"/>
-              <!-- Row 4 -->
-              <rect x="0" y="4.2" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="1.05" y="4.2" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="2.1" y="4.2" width="0.9" height="0.9" fill="white"/>
-              <rect x="3.15" y="4.2" width="0.9" height="0.9" fill="white"/>
-              <rect x="4.2" y="4.2" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="5.25" y="4.2" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="6.3" y="4.2" width="0.9" height="0.9" fill="#ee0000"/>
-              <!-- Row 5 -->
-              <rect x="0" y="5.25" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="1.05" y="5.25" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="2.1" y="5.25" width="0.9" height="0.9" fill="white"/>
-              <rect x="3.15" y="5.25" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="4.2" y="5.25" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="5.25" y="5.25" width="0.9" height="0.9" fill="#ee0000"/>
-              <rect x="6.3" y="5.25" width="0.9" height="0.9" fill="#ee0000"/>
-            </svg>
+      <div class="swipe-container" id="swipe-container">
+        <!-- Likes Panel (left) -->
+        <div class="metric-panel" data-metric="likes">
+          <div class="device-case">
+            <div class="subscriber-pill">
+              <div class="pill-icon">
+                <!-- Pixel Heart/Like icon -->
+                <svg viewBox="0 0 7.4 6.4" class="pixel-icon">
+                  <rect x="1.05" y="0" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="2.1" y="0" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="4.2" y="0" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="5.25" y="0" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="0" y="1.05" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="1.05" y="1.05" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="2.1" y="1.05" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="3.15" y="1.05" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="4.2" y="1.05" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="5.25" y="1.05" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="6.3" y="1.05" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="0" y="2.1" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="1.05" y="2.1" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="2.1" y="2.1" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="3.15" y="2.1" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="4.2" y="2.1" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="5.25" y="2.1" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="6.3" y="2.1" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="1.05" y="3.15" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="2.1" y="3.15" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="3.15" y="3.15" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="4.2" y="3.15" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="5.25" y="3.15" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="2.1" y="4.2" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="3.15" y="4.2" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="4.2" y="4.2" width="0.9" height="0.9" fill="#ff4444"/>
+                  <rect x="3.15" y="5.25" width="0.9" height="0.9" fill="#ff4444"/>
+                </svg>
+              </div>
+              <div class="pill-count" id="likes-count">0</div>
+            </div>
           </div>
-          <div class="pill-count" id="subscriber-count">0</div>
         </div>
+
+        <!-- Subscribers Panel (center) -->
+        <div class="metric-panel active" data-metric="subs">
+          <div class="device-case">
+            <div class="subscriber-pill">
+              <div class="pill-icon">
+                <!-- Pixel YouTube icon -->
+                <svg viewBox="0 0 7.4 6.4" class="pixel-icon">
+                  <rect x="0" y="0" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="1.05" y="0" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="2.1" y="0" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="3.15" y="0" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="4.2" y="0" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="5.25" y="0" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="6.3" y="0" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="0" y="1.05" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="1.05" y="1.05" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="2.1" y="1.05" width="0.9" height="0.9" fill="white"/>
+                  <rect x="3.15" y="1.05" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="4.2" y="1.05" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="5.25" y="1.05" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="6.3" y="1.05" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="0" y="2.1" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="1.05" y="2.1" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="2.1" y="2.1" width="0.9" height="0.9" fill="white"/>
+                  <rect x="3.15" y="2.1" width="0.9" height="0.9" fill="white"/>
+                  <rect x="4.2" y="2.1" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="5.25" y="2.1" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="6.3" y="2.1" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="0" y="3.15" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="1.05" y="3.15" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="2.1" y="3.15" width="0.9" height="0.9" fill="white"/>
+                  <rect x="3.15" y="3.15" width="0.9" height="0.9" fill="white"/>
+                  <rect x="4.2" y="3.15" width="0.9" height="0.9" fill="white"/>
+                  <rect x="5.25" y="3.15" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="6.3" y="3.15" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="0" y="4.2" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="1.05" y="4.2" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="2.1" y="4.2" width="0.9" height="0.9" fill="white"/>
+                  <rect x="3.15" y="4.2" width="0.9" height="0.9" fill="white"/>
+                  <rect x="4.2" y="4.2" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="5.25" y="4.2" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="6.3" y="4.2" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="0" y="5.25" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="1.05" y="5.25" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="2.1" y="5.25" width="0.9" height="0.9" fill="white"/>
+                  <rect x="3.15" y="5.25" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="4.2" y="5.25" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="5.25" y="5.25" width="0.9" height="0.9" fill="#ee0000"/>
+                  <rect x="6.3" y="5.25" width="0.9" height="0.9" fill="#ee0000"/>
+                </svg>
+              </div>
+              <div class="pill-count" id="subscriber-count">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Views Panel (right) -->
+        <div class="metric-panel" data-metric="views">
+          <div class="device-case">
+            <div class="subscriber-pill">
+              <div class="pill-icon">
+                <!-- Pixel Eye/View icon -->
+                <svg viewBox="0 0 7.4 6.4" class="pixel-icon">
+                  <rect x="2.1" y="0" width="0.9" height="0.9" fill="#4488ff"/>
+                  <rect x="3.15" y="0" width="0.9" height="0.9" fill="#4488ff"/>
+                  <rect x="4.2" y="0" width="0.9" height="0.9" fill="#4488ff"/>
+                  <rect x="1.05" y="1.05" width="0.9" height="0.9" fill="#4488ff"/>
+                  <rect x="2.1" y="1.05" width="0.9" height="0.9" fill="white"/>
+                  <rect x="3.15" y="1.05" width="0.9" height="0.9" fill="white"/>
+                  <rect x="4.2" y="1.05" width="0.9" height="0.9" fill="white"/>
+                  <rect x="5.25" y="1.05" width="0.9" height="0.9" fill="#4488ff"/>
+                  <rect x="0" y="2.1" width="0.9" height="0.9" fill="#4488ff"/>
+                  <rect x="1.05" y="2.1" width="0.9" height="0.9" fill="white"/>
+                  <rect x="2.1" y="2.1" width="0.9" height="0.9" fill="#4488ff"/>
+                  <rect x="3.15" y="2.1" width="0.9" height="0.9" fill="#4488ff"/>
+                  <rect x="4.2" y="2.1" width="0.9" height="0.9" fill="white"/>
+                  <rect x="5.25" y="2.1" width="0.9" height="0.9" fill="white"/>
+                  <rect x="6.3" y="2.1" width="0.9" height="0.9" fill="#4488ff"/>
+                  <rect x="0" y="3.15" width="0.9" height="0.9" fill="#4488ff"/>
+                  <rect x="1.05" y="3.15" width="0.9" height="0.9" fill="white"/>
+                  <rect x="2.1" y="3.15" width="0.9" height="0.9" fill="#4488ff"/>
+                  <rect x="3.15" y="3.15" width="0.9" height="0.9" fill="#4488ff"/>
+                  <rect x="4.2" y="3.15" width="0.9" height="0.9" fill="white"/>
+                  <rect x="5.25" y="3.15" width="0.9" height="0.9" fill="white"/>
+                  <rect x="6.3" y="3.15" width="0.9" height="0.9" fill="#4488ff"/>
+                  <rect x="1.05" y="4.2" width="0.9" height="0.9" fill="#4488ff"/>
+                  <rect x="2.1" y="4.2" width="0.9" height="0.9" fill="white"/>
+                  <rect x="3.15" y="4.2" width="0.9" height="0.9" fill="white"/>
+                  <rect x="4.2" y="4.2" width="0.9" height="0.9" fill="white"/>
+                  <rect x="5.25" y="4.2" width="0.9" height="0.9" fill="#4488ff"/>
+                  <rect x="2.1" y="5.25" width="0.9" height="0.9" fill="#4488ff"/>
+                  <rect x="3.15" y="5.25" width="0.9" height="0.9" fill="#4488ff"/>
+                  <rect x="4.2" y="5.25" width="0.9" height="0.9" fill="#4488ff"/>
+                </svg>
+              </div>
+              <div class="pill-count" id="views-count">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="swipe-dots">
+        <span class="dot" data-index="0"></span>
+        <span class="dot active" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
       </div>
       
       <button id="back-btn" class="back-button">

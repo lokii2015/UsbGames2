@@ -14,11 +14,19 @@ const confirmYes = document.getElementById('confirm-yes');
 const confirmNo = document.getElementById('confirm-no');
 
 const subscriberCount = document.getElementById('subscriber-count');
+const viewsCount = document.getElementById('views-count');
+const likesCount = document.getElementById('likes-count');
 const backBtn = document.getElementById('back-btn');
+const swipeContainer = document.getElementById('swipe-container');
+const dots = document.querySelectorAll('.dot');
+const metricPanels = document.querySelectorAll('.metric-panel');
 
 let currentChannel = null;
 let countUpdateInterval = null;
-let currentDisplayedCount = 0;
+let currentMetricIndex = 1; // 0=likes, 1=subs, 2=views
+let displayedCounts = { subs: 0, views: 0, likes: 0 };
+let touchStartX = 0;
+let touchEndX = 0;
 
 function showScreen(screen) {
   [searchScreen, confirmScreen, counterScreen].forEach(s => s.classList.remove('active'));
@@ -26,11 +34,16 @@ function showScreen(screen) {
 }
 
 function formatNumber(num) {
+  if (num >= 1000000) {
+    return (num / 1000000).toFixed(1) + 'M';
+  } else if (num >= 1000) {
+    return (num / 1000).toFixed(1) + 'K';
+  }
   return num.toLocaleString('en-US');
 }
 
-function animateCount(targetCount, duration = 500) {
-  const startCount = currentDisplayedCount;
+function animateCount(element, targetCount, key, duration = 500) {
+  const startCount = displayedCounts[key];
   const diff = targetCount - startCount;
   const startTime = performance.now();
   
@@ -41,19 +54,74 @@ function animateCount(targetCount, duration = 500) {
     const easeOut = 1 - Math.pow(1 - progress, 3);
     const currentCount = Math.round(startCount + diff * easeOut);
     
-    subscriberCount.textContent = formatNumber(currentCount);
-    currentDisplayedCount = currentCount;
+    element.textContent = formatNumber(currentCount);
+    displayedCounts[key] = currentCount;
     
     if (progress < 1) {
       requestAnimationFrame(update);
-    } else {
-      subscriberCount.classList.add('count-updating');
-      setTimeout(() => subscriberCount.classList.remove('count-updating'), 300);
     }
   }
   
   requestAnimationFrame(update);
 }
+
+function switchMetric(index) {
+  if (index < 0 || index > 2) return;
+  
+  currentMetricIndex = index;
+  
+  metricPanels.forEach((panel, i) => {
+    panel.classList.toggle('active', i === index);
+  });
+  
+  dots.forEach((dot, i) => {
+    dot.classList.toggle('active', i === index);
+  });
+}
+
+function handleSwipe() {
+  const diff = touchStartX - touchEndX;
+  const threshold = 50;
+  
+  if (Math.abs(diff) > threshold) {
+    if (diff > 0) {
+      // Swipe left
+      if (currentMetricIndex === 1) switchMetric(0); // subs -> likes
+      else if (currentMetricIndex === 2) switchMetric(1); // views -> subs
+    } else {
+      // Swipe right
+      if (currentMetricIndex === 1) switchMetric(2); // subs -> views
+      else if (currentMetricIndex === 0) switchMetric(1); // likes -> subs
+    }
+  }
+}
+
+// Touch events for swipe
+if (swipeContainer) {
+  swipeContainer.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+
+  swipeContainer.addEventListener('touchend', (e) => {
+    touchEndX = e.changedTouches[0].screenX;
+    handleSwipe();
+  }, { passive: true });
+
+  // Mouse events for desktop
+  swipeContainer.addEventListener('mousedown', (e) => {
+    touchStartX = e.screenX;
+  });
+
+  swipeContainer.addEventListener('mouseup', (e) => {
+    touchEndX = e.screenX;
+    handleSwipe();
+  });
+}
+
+// Click on dots
+dots.forEach((dot, i) => {
+  dot.addEventListener('click', () => switchMetric(i));
+});
 
 async function searchChannel(query) {
   searchBtn.classList.add('loading');
@@ -75,27 +143,44 @@ async function searchChannel(query) {
   }
 }
 
-async function fetchLiveCount() {
+async function fetchLiveData() {
   if (!currentChannel) return;
   
   try {
-    const response = await fetch(`/api/count/${currentChannel.channelId}?handle=${encodeURIComponent(currentChannel.handle)}`);
-    const data = await response.json();
+    // Fetch subscriber count
+    const countResponse = await fetch(`/api/count/${currentChannel.channelId}?handle=${encodeURIComponent(currentChannel.handle)}`);
+    const countData = await countResponse.json();
     
-    if (data.subscriberCount !== undefined && data.subscriberCount > 0) {
-      if (data.subscriberCount !== currentDisplayedCount) {
-        animateCount(data.subscriberCount);
+    if (countData.subscriberCount !== undefined && countData.subscriberCount > 0) {
+      if (countData.subscriberCount !== displayedCounts.subs) {
+        animateCount(subscriberCount, countData.subscriberCount, 'subs');
+      }
+    }
+    
+    // Fetch stats (views, likes)
+    const statsResponse = await fetch(`/api/stats/${currentChannel.channelId}?handle=${encodeURIComponent(currentChannel.handle)}`);
+    const statsData = await statsResponse.json();
+    
+    if (statsData.views !== undefined) {
+      if (statsData.views !== displayedCounts.views) {
+        animateCount(viewsCount, statsData.views, 'views');
+      }
+    }
+    
+    if (statsData.likes !== undefined) {
+      if (statsData.likes !== displayedCounts.likes) {
+        animateCount(likesCount, statsData.likes, 'likes');
       }
     }
   } catch (error) {
-    console.error('Failed to fetch live count:', error);
+    console.error('Failed to fetch live data:', error);
   }
 }
 
 function startLiveUpdates() {
   stopLiveUpdates();
-  fetchLiveCount();
-  countUpdateInterval = setInterval(fetchLiveCount, 5000);
+  fetchLiveData();
+  countUpdateInterval = setInterval(fetchLiveData, 5000);
 }
 
 function stopLiveUpdates() {
@@ -129,9 +214,17 @@ searchForm.addEventListener('submit', async (e) => {
 });
 
 confirmYes.addEventListener('click', () => {
-  currentDisplayedCount = 0;
+  displayedCounts = { subs: 0, views: 0, likes: 0 };
   subscriberCount.textContent = '0';
-  animateCount(currentChannel.subscriberCount, 800);
+  viewsCount.textContent = '0';
+  likesCount.textContent = '0';
+  
+  // Start with subs panel
+  currentMetricIndex = 1;
+  switchMetric(1);
+  
+  // Initial animation
+  animateCount(subscriberCount, currentChannel.subscriberCount, 'subs', 800);
   
   showScreen(counterScreen);
   startLiveUpdates();
@@ -147,7 +240,7 @@ confirmNo.addEventListener('click', () => {
 backBtn.addEventListener('click', () => {
   stopLiveUpdates();
   currentChannel = null;
-  currentDisplayedCount = 0;
+  displayedCounts = { subs: 0, views: 0, likes: 0 };
   searchInput.value = '';
   showScreen(searchScreen);
   searchInput.focus();
