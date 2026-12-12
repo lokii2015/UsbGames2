@@ -290,26 +290,29 @@ async function fetchLiveData() {
   try {
     const countResponse = await fetch(`/api/count/ChrisesStories?handle=${encodeURIComponent(CHANNEL_HANDLE)}`);
     const countData = await countResponse.json();
+    console.log('countData:', countData);
     
     if (countData.subscriberCount !== undefined && countData.subscriberCount > 0) {
       const oldSubs = currentValues.subs;
       currentValues.subs = countData.subscriberCount;
-      renderPixelNumber(subsDisplay, currentValues.subs, oldSubs);
+      if (subsDisplay) renderPixelNumber(subsDisplay, currentValues.subs, oldSubs);
     }
     
     const statsResponse = await fetch(`/api/stats/ChrisesStories?handle=${encodeURIComponent(CHANNEL_HANDLE)}`);
     const statsData = await statsResponse.json();
+    console.log('statsData:', statsData);
     
     if (statsData.views !== undefined) {
       const oldViews = currentValues.views;
       currentValues.views = statsData.views;
-      renderPixelNumber(viewsDisplay, currentValues.views, oldViews);
+      console.log('Rendering views:', currentValues.views, 'to', viewsDisplay);
+      if (viewsDisplay) renderPixelNumber(viewsDisplay, currentValues.views, oldViews);
     }
     
     if (statsData.likes !== undefined) {
       const oldLikes = currentValues.likes;
       currentValues.likes = statsData.likes;
-      renderPixelNumber(likesDisplay, currentValues.likes, oldLikes);
+      if (likesDisplay) renderPixelNumber(likesDisplay, currentValues.likes, oldLikes);
     }
   } catch (error) {
     console.error('Failed to fetch live data:', error);
@@ -321,10 +324,15 @@ function startLiveUpdates() {
   countUpdateInterval = setInterval(fetchLiveData, 5000);
 }
 
-// Initialize displays
-renderPixelNumber(subsDisplay, 0);
-renderPixelNumber(viewsDisplay, 0);
-renderPixelNumber(likesDisplay, 0);
+// Initialize displays with loading state
+console.log('Initializing displays...');
+console.log('subsDisplay:', subsDisplay);
+console.log('viewsDisplay:', viewsDisplay);
+console.log('likesDisplay:', likesDisplay);
+
+if (subsDisplay) renderPixelNumber(subsDisplay, 0);
+if (viewsDisplay) renderPixelNumber(viewsDisplay, 0);
+if (likesDisplay) renderPixelNumber(likesDisplay, 0);
 
 // Start with Subs in the middle
 showMetric('subs');
