@@ -226,38 +226,52 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 80vh;
+  min-height: 85vh;
+  background: linear-gradient(180deg, #0d0d0d 0%, #0a0a0a 100%);
+}
+
+.counter-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .subscriber-pill {
   display: flex;
   align-items: center;
-  gap: 10px;
-  background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 50%, #0a0a0a 100%);
-  padding: 8px 16px 8px 8px;
-  border-radius: 8px;
+  justify-content: space-between;
+  min-width: 280px;
+  width: 320px;
+  height: 56px;
+  padding: 0 24px 0 12px;
+  background: linear-gradient(180deg, #252525 0%, #1a1a1a 15%, #0f0f0f 85%, #080808 100%);
+  border-radius: 10px;
   box-shadow: 
-    0 4px 12px rgba(0, 0, 0, 0.8),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.3);
-  border: 1px solid #333;
+    0 8px 24px rgba(0, 0, 0, 0.7),
+    0 2px 8px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  position: relative;
 }
 
 .pill-icon {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
-  background: linear-gradient(180deg, #ff1a1a 0%, #cc0000 100%);
-  border-radius: 6px;
+  background: linear-gradient(180deg, #ff2020 0%, #d40000 100%);
+  border-radius: 5px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 .pill-icon svg {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
   margin-left: 2px;
 }
 
@@ -266,34 +280,33 @@ body {
 }
 
 .pill-count {
-  font-family: 'Arial Black', 'Helvetica Neue', sans-serif;
-  font-size: 2rem;
-  font-weight: 900;
+  font-family: 'Segoe UI', 'SF Pro Display', -apple-system, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 1px;
-  color: white;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.5px;
+  color: #ffffff;
 }
 
 .back-button {
-  margin-top: 32px;
+  margin-top: 48px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  font-size: 0.85rem;
-  font-weight: 500;
+  font-size: 0.8rem;
+  font-weight: 400;
   background: transparent;
-  color: var(--text-secondary);
-  border: 1px solid var(--border-color);
+  color: #555;
+  border: 1px solid #333;
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .back-button:hover {
-  background: var(--bg-secondary);
-  color: var(--text-primary);
+  color: #888;
+  border-color: #555;
 }
 
 /* Responsive */
@@ -307,22 +320,25 @@ body {
   }
   
   .subscriber-pill {
-    padding: 10px 16px 10px 10px;
-    gap: 10px;
+    min-width: 260px;
+    width: 90vw;
+    max-width: 320px;
+    height: 52px;
+    padding: 0 20px 0 10px;
   }
   
   .pill-icon {
-    width: 38px;
-    height: 38px;
+    width: 28px;
+    height: 28px;
   }
   
   .pill-icon svg {
-    width: 20px;
-    height: 20px;
+    width: 12px;
+    height: 12px;
   }
   
   .pill-count {
-    font-size: 2rem;
+    font-size: 1.3rem;
   }
   
   .channel-card {
